@@ -58,7 +58,7 @@ export async function api<T>(path: string, options: Options = {}): Promise<T> {
   } catch {
     throw new ApiError(
       0,
-      "Cannot reach the server. Is the backend running on port 8001?"
+      "Cannot reach the server. Please check your internet connection and try again."
     );
   }
 

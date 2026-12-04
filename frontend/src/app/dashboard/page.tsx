@@ -75,7 +75,7 @@ export default function DashboardPage() {
           <p className="mt-1 text-sm">
             Admin tools are available in the{" "}
             <a
-              href="http://localhost:8001/docs"
+              href={`${(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8001/api/v1").replace("/api/v1", "")}/docs`}
               target="_blank"
               rel="noreferrer"
               className="text-blue-700 underline"
