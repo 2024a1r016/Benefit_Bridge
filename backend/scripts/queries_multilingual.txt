@@ -1,0 +1,12 @@
+﻿# group => regex that the top scheme name must match => query
+# Edit the dogri lines in VS Code so they sound natural to a Dogri speaker.
+dogri => Kisan => किसानें लेई पैसें दी मदद
+dogri => Pension => बुजुर्गें लेई पैंशन
+dogri => Kaushal|HIMAYAT|Career|Apprentice => बेरोजगार नौजवानें लेई कम्म
+dogri => Arogya|SEHAT|Ayushman => गरीब परिवारें लेई सेहत दा बीमा
+dogri => Scholarship|Ladli|YASASVI => कुड़ियें दी पढ़ाई लेई वजीफा
+hindi => Kisan => किसानों के लिए पैसे की मदद
+hindi => Pension => बुजुर्गों के लिए पेंशन
+hindi => Kaushal|HIMAYAT|Career|Apprentice => बेरोजगार युवाओं के लिए काम
+hindi => Arogya|SEHAT|Ayushman => गरीब परिवारों के लिए स्वास्थ्य बीमा
+hindi => Scholarship|Ladli|YASASVI => लड़कियों की पढ़ाई के लिए छात्रवृत्ति

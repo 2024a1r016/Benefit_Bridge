@@ -1,0 +1,80 @@
+﻿=== schemas/chat.py ===
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class ChatRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    message: str = Field(min_length=2, max_length=500)
+    state: str | None = Field(default=None, max_length=80)
+
+
+class ChatSource(BaseModel):
+    name: str
+    official_url: str | None = None
+    verification_status: str
+    similarity: float
+
+
+class ChatResponse(BaseModel):
+    found: bool
+    answer_mode: str
+    answer: str
+    sources: list[ChatSource]
+    disclaimer: str
+
+=== api/v1/chat.py ===
+from fastapi import APIRouter, Depends
+from sqlalchemy import inspect
+from sqlalchemy.orm import Session
+
+from app.api.deps import get_current_user
+from app.core.config import settings
+from app.core.rate_limit import RateLimiter, enforce
+from app.db.session import get_db
+from app.models import Scheme, User
+from app.schemas.chat import ChatRequest, ChatResponse
+from app.services.llm import answer_question, make_llm_caller
+from app.services.retrieval import retrieve_schemes
+
+router = APIRouter(prefix="/chat", tags=["chat"])
+
+chat_limiter = RateLimiter(settings.chat_rate_limit_per_minute, 60)
+
+
+def _limit_chat(user: User = Depends(get_current_user)) -> User:
+    """Login is required (401 otherwise); then limit per user."""
+    enforce(chat_limiter, f"user:{user.id}")
+    return user
+
+
+def scheme_to_dict(scheme: Scheme) -> dict:
+    """Plain dict of the scheme's stored columns (embedding left out)."""
+    return {
+        col.key: getattr(scheme, col.key)
+        for col in inspect(scheme).mapper.column_attrs
+        if col.key != "embedding"
+    }
+
+
+@router.post("", response_model=ChatResponse)
+def chat(
+    data: ChatRequest,
+    db: Session = Depends(get_db),
+    user: User = Depends(_limit_chat),
+) -> ChatResponse:
+    pairs = retrieve_schemes(db, data.message, state=data.state, limit=5)
+    hits = [
+        {"similarity": similarity, "scheme": scheme_to_dict(scheme)}
+        for scheme, similarity in pairs
+    ]
+    # None unless LLM_PROVIDER and LLM_API_KEY are set -> template mode.
+    llm_call = make_llm_caller(
+        settings.llm_provider,
+        settings.llm_api_key,
+        settings.llm_model,
+        settings.llm_timeout_seconds,
+    )
+    result = answer_question(data.message, hits, llm_call)
+    return ChatResponse(**result)
+

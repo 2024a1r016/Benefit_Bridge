@@ -1,0 +1,102 @@
+﻿[
+  {
+    "slug": "mgnrega",
+    "name": "Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)",
+    "short_description": "Guaranteed days of paid unskilled manual work each year for rural households that ask for it.",
+    "detailed_benefits": "Adult members of a rural household who want unskilled manual work can ask for employment on local works and are paid wages. The scheme guarantees a set number of days of work per household per year. Wage rates differ by state and change, so check the current rules.",
+    "category": "employment",
+    "department": "Ministry of Rural Development",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "For adult members of rural households who are willing to do unskilled manual work. The household needs a job card. Check the current rules with your Gram Panchayat.",
+    "application_procedure": "Apply for a job card at your Gram Panchayat. Once you have it, submit a written or oral request for work and the Panchayat must provide work within the time set in the rules.",
+    "application_url": null,
+    "info_url": "https://nrega.dord.gov.in/",
+    "data_source": "Written from general knowledge of the scheme with no wage amounts. Not yet verified in this project. Check: the current official website address, number of guaranteed days, wage rate for your state.",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Application for a job card", "description": "Filled at the Gram Panchayat", "is_mandatory": true},
+      {"name": "Identity proof of adult household members", "description": "Aadhaar or another accepted ID", "is_mandatory": true},
+      {"name": "Passport-size photographs", "description": "For the job card", "is_mandatory": true},
+      {"name": "Bank or post office account details", "description": "Wages are paid into the account", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "MGNREGA official portal", "url": "https://nrega.dord.gov.in/", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pm-garib-kalyan-anna-yojana",
+    "name": "Pradhan Mantri Garib Kalyan Anna Yojana (PMGKAY)",
+    "short_description": "Free foodgrains each month for households covered under the National Food Security Act.",
+    "detailed_benefits": "Households with a ration card under the National Food Security Act receive foodgrains through the Public Distribution System at no cost. The quantity per person and the period of the scheme are set by the government and change, so check the current rules.",
+    "category": "financial",
+    "department": "Department of Food and Public Distribution",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "For households that hold a ration card in the priority household or Antyodaya Anna Yojana category. Check the current rules with your state food department.",
+    "application_procedure": "There is no separate application. If you hold a valid ration card in the covered category, collect your entitlement from your ration shop. If you do not have a card, apply to your state food and civil supplies department.",
+    "application_url": null,
+    "info_url": "https://dfpd.gov.in/",
+    "data_source": "Written from general knowledge of the scheme with no quantities. Not yet verified in this project. Check: whether the scheme is currently running, quantity per person, your state card rules.",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Ration card", "description": "Priority household or Antyodaya Anna Yojana card", "is_mandatory": true},
+      {"name": "Aadhaar linked to the ration card", "description": "Used for identification at the ration shop", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "Department of Food and Public Distribution", "url": "https://dfpd.gov.in/", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pm-poshan",
+    "name": "PM POSHAN (School Meal Scheme)",
+    "short_description": "Free cooked meal on school days for children in eligible government and aided schools.",
+    "detailed_benefits": "Provides a hot cooked meal to school children on school days, to support attendance and nutrition. It applies to the classes and schools covered by the scheme, so check the current rules.",
+    "category": "education",
+    "department": "Ministry of Education",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "For children enrolled in the classes and school types covered, mainly government and government-aided schools. Check the current coverage with the school.",
+    "application_procedure": "There is no separate application. Enrol the child in an eligible school, and the school provides the meal. Ask the school or the education department if the meal is not being served.",
+    "application_url": null,
+    "info_url": "https://pmposhan.education.gov.in/",
+    "data_source": "Written from general knowledge of the scheme. Not yet verified in this project. Check: classes covered, school types covered, the current official website address.",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "School enrolment", "description": "The child must be enrolled in an eligible school", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "PM POSHAN portal", "url": "https://pmposhan.education.gov.in/", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pmay-urban",
+    "name": "Pradhan Mantri Awas Yojana - Urban (PMAY-U)",
+    "short_description": "Housing assistance for eligible urban households, including economically weaker sections.",
+    "detailed_benefits": "Helps eligible urban households to build, buy or improve a house through assistance linked to the type of project and the household income group. The components, income limits and amounts change, so check the current rules.",
+    "category": "housing",
+    "department": "Ministry of Housing and Urban Affairs",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "For urban households in the income groups covered who do not already own a pucca house. Check the current income limits and the list of components on the official portal.",
+    "application_procedure": "Check eligibility and apply through the official portal or your Urban Local Body office. Housing finance support is applied for through participating lenders.",
+    "application_url": "https://pmay-urban.gov.in/",
+    "info_url": "https://pmay-urban.gov.in/",
+    "data_source": "Written from general knowledge of the scheme with no amounts. Not yet verified in this project. Check: which version of the scheme is open now, income limits, how to apply.",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Income proof", "description": "To place the household in an income group", "is_mandatory": true},
+      {"name": "Proof of residence", "description": "Address in an urban area", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For the assistance", "is_mandatory": true},
+      {"name": "Declaration of not owning a pucca house", "description": "As the form asks", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "PMAY-Urban portal", "url": "https://pmay-urban.gov.in/", "source_type": "portal"}
+    ]
+  }
+]

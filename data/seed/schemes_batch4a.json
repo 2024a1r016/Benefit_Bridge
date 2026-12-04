@@ -1,0 +1,156 @@
+﻿[
+  {
+    "slug": "pm-matru-vandana-yojana",
+    "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+    "short_description": "Maternity benefit for eligible pregnant and lactating women, paid in instalments to a bank account.",
+    "detailed_benefits": "Cash support to help pregnant and lactating women with nutrition and rest around childbirth, paid in instalments linked to registration, check-ups and the birth. Exact amounts and the number of children covered change, so check the current rules.",
+    "category": "women_child",
+    "department": "Ministry of Women and Child Development",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "For eligible pregnant and lactating women. Registration of the pregnancy within the stated time, Aadhaar-linked bank account and other conditions apply. Sources disagree on the minimum age, so check the current rules on the official portal.",
+    "application_procedure": "Register at your nearest Anganwadi centre or government health facility, or through the official PMMVY portal using your mobile number. Keep your Mother and Child Protection card and bank details ready.",
+    "application_url": "https://pmmvy.wcd.gov.in/",
+    "info_url": "https://pmmvy.wcd.gov.in/",
+    "data_source": "Portal address and Mother and Child Protection card confirmed in a PIB document; other details from secondary sources. Not yet verified in this project. Check: minimum age, number of children covered, instalment amounts.",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Mother and Child Protection (MCP) card", "description": "Proof of pregnancy registration and check-ups", "is_mandatory": true},
+      {"name": "Aadhaar", "description": "For identity and authentication", "is_mandatory": true},
+      {"name": "Bank or post office account details", "description": "Aadhaar-linked account for the payments", "is_mandatory": true},
+      {"name": "Eligibility proof", "description": "Only if the category you apply under asks for it", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "PMMVY official portal", "url": "https://pmmvy.wcd.gov.in/", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "national-pension-system",
+    "name": "National Pension System (NPS)",
+    "short_description": "Voluntary, market-linked retirement savings scheme open to Indian citizens within an age range.",
+    "detailed_benefits": "A retirement account where you contribute regularly and build a pension fund. At retirement part of the fund can be withdrawn and the rest is used for a regular pension. Returns are not guaranteed. Tax benefits and withdrawal rules change, so check the current rules.",
+    "category": "financial",
+    "department": "Pension Fund Regulatory and Development Authority (PFRDA)",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Open to Indian citizens within the age limits set by PFRDA, who complete KYC. Check the current age limits and account rules.",
+    "application_procedure": "Open an account online through eNPS or at a Point of Presence such as a participating bank. Complete KYC with Aadhaar or PAN and make your first contribution.",
+    "application_url": null,
+    "info_url": "https://www.npstrust.org.in/",
+    "data_source": "Written from general knowledge of the scheme with no amounts. Not yet verified in this project. Check: age limits, current official website for opening an account, tax and withdrawal rules.",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar or PAN", "description": "For KYC", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For contributions and payouts", "is_mandatory": true},
+      {"name": "Passport-size photograph", "description": "Needed at some enrolment points", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "NPS Trust", "url": "https://www.npstrust.org.in/", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "janani-suraksha-yojana",
+    "name": "Janani Suraksha Yojana (JSY)",
+    "short_description": "Cash assistance to encourage safe delivery in a health facility for eligible mothers.",
+    "detailed_benefits": "A safe motherhood scheme under the National Health Mission that gives cash help to eligible women who deliver in a government or accredited health facility, with support from ASHA workers. Amounts and eligible groups differ by state, so check the current rules.",
+    "category": "healthcare",
+    "department": "Ministry of Health and Family Welfare (National Health Mission)",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "For pregnant women who deliver in a health facility. Which groups qualify and the amount differ between states, so check with your ASHA worker or the state health department.",
+    "application_procedure": "Register the pregnancy with your ASHA worker, Anganwadi worker or ANM, plan an institutional delivery, and submit the documents at the facility.",
+    "application_url": null,
+    "info_url": "https://nhm.gov.in/",
+    "data_source": "Written from general knowledge of the scheme with no amounts. Not yet verified in this project. Check: eligible groups for your state, amounts, and the exact documents asked at the facility.",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Mother and Child Protection (MCP) card", "description": "Pregnancy registration record", "is_mandatory": true},
+      {"name": "Aadhaar or other identity proof", "description": "For identity", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For the cash assistance", "is_mandatory": true},
+      {"name": "Category or BPL proof", "description": "Only where your state asks for it", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "National Health Mission", "url": "https://nhm.gov.in/", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "e-shram",
+    "name": "e-Shram (National Database of Unorganised Workers)",
+    "short_description": "Registration for unorganised workers, giving an e-Shram card and access to social security schemes.",
+    "detailed_benefits": "Registered workers get a Universal Account Number and e-Shram card, which is used to link them to government social security benefits. Registration is free. The accident insurance cover and other benefits change, so check the current rules.",
+    "category": "employment",
+    "department": "Ministry of Labour and Employment",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "For unorganised workers within the age limit, who are not members of EPFO or ESIC and do not pay income tax. Check the current conditions on the official portal.",
+    "application_procedure": "Self-register on the e-Shram portal with your Aadhaar-linked mobile number, or visit a Common Service Centre. Registration is free.",
+    "application_url": "https://eshram.gov.in/",
+    "info_url": "https://eshram.gov.in/",
+    "data_source": "Written from general knowledge of the scheme with no amounts. Not yet verified in this project. Check: age limits, exclusions, current benefits.",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For registration", "is_mandatory": true},
+      {"name": "Mobile number linked to Aadhaar", "description": "For OTP verification", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For the registration form", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "e-Shram portal", "url": "https://eshram.gov.in/", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "kisan-credit-card",
+    "name": "Kisan Credit Card (KCC)",
+    "short_description": "Short-term credit for farmers to meet crop and farming expenses.",
+    "detailed_benefits": "A credit card for farmers that gives access to short-term loans for cultivation and related needs from banks, usually at a concessional interest rate with timely repayment. Limits and interest benefits change, so check the current rules.",
+    "category": "agriculture",
+    "department": "Department of Agriculture and Farmers Welfare",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "For farmers who cultivate land, including tenant farmers and sharecroppers in some cases, and others in allied activities such as animal husbandry and fisheries. The bank decides the limit. Check the current rules with your bank.",
+    "application_procedure": "Apply at a bank branch such as a commercial, regional rural or cooperative bank, with your land and identity documents. The bank assesses the application and sets the credit limit.",
+    "application_url": null,
+    "info_url": "https://agriculture.gov.in/",
+    "data_source": "Written from general knowledge of the scheme with no amounts. Not yet verified in this project. Check: the official page for KCC, who qualifies, and the documents your bank asks for.",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Identity proof", "description": "Aadhaar or another accepted ID", "is_mandatory": true},
+      {"name": "Address proof", "description": "As accepted by the bank", "is_mandatory": true},
+      {"name": "Land records", "description": "Proof of cultivated land or tenancy", "is_mandatory": true},
+      {"name": "Passport-size photographs", "description": "As the bank asks", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "Department of Agriculture and Farmers Welfare", "url": "https://agriculture.gov.in/", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "adip-scheme",
+    "name": "ADIP Scheme (Aids and Appliances for Persons with Disabilities)",
+    "short_description": "Assistance to buy or fit aids and appliances for persons with disabilities.",
+    "detailed_benefits": "Provides assistive devices such as mobility aids, hearing aids and other appliances to eligible persons with disabilities, usually through camps and implementing agencies. Items and income limits change, so check the current rules.",
+    "category": "disability",
+    "department": "Department of Empowerment of Persons with Disabilities",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "For persons with disabilities who hold a disability certificate and meet the income limit set in the scheme guidelines. Check the current guidelines for the exact limits and items.",
+    "application_procedure": "Contact the implementing agency or watch for assessment and distribution camps in your district. Take your disability certificate and income proof. Ask your District Social Welfare office for details.",
+    "application_url": null,
+    "info_url": "https://disabilityaffairs.gov.in/",
+    "data_source": "Written from general knowledge of the scheme with no amounts. Not yet verified in this project. Check: income limit, items covered, how to find the agency for your district.",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Disability certificate or UDID card", "description": "Proof of disability", "is_mandatory": true},
+      {"name": "Income proof", "description": "As the scheme guidelines ask", "is_mandatory": true},
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Passport-size photographs", "description": "For the application", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "Department of Empowerment of Persons with Disabilities", "url": "https://disabilityaffairs.gov.in/", "source_type": "portal"}
+    ]
+  }
+]

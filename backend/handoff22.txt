@@ -1,0 +1,252 @@
+﻿
+=== app\services\recommendation.py ===
+"""Glue between the database and the pure eligibility engine, plus ranking."""
+from typing import Any
+
+from app.models import CitizenProfile, Scheme
+from app.services.eligibility import (
+    APPEARS_ELIGIBLE,
+    CANNOT_DETERMINE,
+    DISCLAIMER,
+    LIKELY_INELIGIBLE,
+    NEEDS_MORE_INFO,
+    EligibilityResult,
+    evaluate_scheme,
+)
+
+SCORE_NOTE = (
+    "The relevance score only orders results by how well they match your interests "
+    "and known criteria. It is not a probability of being eligible."
+)
+
+STATUS_POINTS = {
+    APPEARS_ELIGIBLE: 3,
+    NEEDS_MORE_INFO: 2,
+    CANNOT_DETERMINE: 1,
+    LIKELY_INELIGIBLE: 0,
+}
+STATUS_LABEL = {
+    APPEARS_ELIGIBLE: "Appears eligible",
+    NEEDS_MORE_INFO: "Needs more information",
+    CANNOT_DETERMINE: "Cannot be determined",
+    LIKELY_INELIGIBLE: "Likely ineligible",
+}
+
+
+def profile_to_dict(profile: CitizenProfile | None) -> dict[str, Any]:
+    if profile is None:
+        return {}
+    return {
+        "date_of_birth": profile.date_of_birth,
+        "gender": profile.gender,
+        "state": profile.state,
+        "district": profile.district,
+        "income_range": profile.income_range,
+        "education_level": profile.education_level,
+        "occupation_status": profile.occupation_status,
+        "is_student": profile.is_student,
+        "household_size": profile.household_size,
+        "social_category": profile.social_category,
+        "has_disability": profile.has_disability,
+        "household_circumstances": list(profile.household_circumstances or []),
+        "interests": list(profile.interests or []),
+    }
+
+
+def scheme_to_dict(scheme: Scheme) -> dict[str, Any]:
+    return {
+        "rules": [
+            {
+                "field": r.field,
+                "operator": r.operator,
+                "value": r.value,
+                "description": r.description,
+                "is_mandatory": r.is_mandatory,
+            }
+            for r in scheme.rules
+        ],
+        "verification_status": scheme.verification_status,
+        "applicable_states": list(scheme.applicable_states or []),
+        "eligibility_text": scheme.eligibility_text,
+    }
+
+
+def check_scheme(scheme: Scheme, profile: CitizenProfile | None) -> EligibilityResult:
+    return evaluate_scheme(scheme_to_dict(scheme), profile_to_dict(profile))
+
+
+def score_scheme(
+    scheme: Scheme, result: EligibilityResult, interests: list[str]
+) -> tuple[int, list[str]]:
+    score = 0
+    reasons: list[str] = []
+    if scheme.category in interests:
+        score += 3
+        reasons.append(f"Matches your interest: {scheme.category} (+3)")
+    points = STATUS_POINTS[result.status]
+    if points:
+        score += points
+        reasons.append(f"{STATUS_LABEL[result.status]} (+{points})")
+    else:
+        reasons.append(f"{STATUS_LABEL[result.status]} (+0)")
+    if scheme.verification_status == "verified":
+        score += 1
+        reasons.append("Officially verified record (+1)")
+    return score, reasons
+
+
+def profile_is_complete(profile: CitizenProfile | None) -> bool:
+    """True when the key fields used by most rules are provided."""
+    if profile is None:
+        return False
+    return all(
+        [
+            profile.date_of_birth,
+            profile.state,
+            profile.income_range,
+            profile.occupation_status,
+        ]
+    )
+
+
+__all__ = [
+    "DISCLAIMER",
+    "SCORE_NOTE",
+    "check_scheme",
+    "profile_is_complete",
+    "profile_to_dict",
+    "score_scheme",
+]
+
+=== app\models\profile.py ===
+from datetime import date
+
+from sqlalchemy import Boolean, Date, ForeignKey, Integer, String, text
+from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.db.base import Base, TimestampMixin
+
+
+class CitizenProfile(TimestampMixin, Base):
+    """Voluntary citizen information. Every field except user_id is optional,
+    and NULL always means 'not provided' (never treated as satisfied)."""
+
+    __tablename__ = "citizen_profiles"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), unique=True, index=True
+    )
+
+    date_of_birth: Mapped[date | None] = mapped_column(Date)
+    gender: Mapped[str | None] = mapped_column(String(30))
+    state: Mapped[str | None] = mapped_column(String(80), index=True)
+    district: Mapped[str | None] = mapped_column(String(80))
+    income_range: Mapped[str | None] = mapped_column(String(40))
+    education_level: Mapped[str | None] = mapped_column(String(60))
+    occupation_status: Mapped[str | None] = mapped_column(String(60))
+    is_student: Mapped[bool | None] = mapped_column(Boolean)
+    household_size: Mapped[int | None] = mapped_column(Integer)
+    social_category: Mapped[str | None] = mapped_column(String(40))  # optional, sensitive
+    has_disability: Mapped[bool | None] = mapped_column(Boolean)  # optional, sensitive
+    household_circumstances: Mapped[list[str]] = mapped_column(
+        ARRAY(String), default=list, server_default=text("'{}'")
+    )
+    interests: Mapped[list[str]] = mapped_column(
+        ARRAY(String), default=list, server_default=text("'{}'")
+    )
+
+    user: Mapped["User"] = relationship(back_populates="profile")
+
+=== app\api\deps.py ===
+from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy.orm import Session
+
+from app.core.security import decode_access_token
+from app.db.session import get_db
+from app.models import User
+
+bearer_scheme = HTTPBearer(auto_error=False)
+
+_credentials_error = HTTPException(
+    status_code=status.HTTP_401_UNAUTHORIZED,
+    detail="Not authenticated",
+    headers={"WWW-Authenticate": "Bearer"},
+)
+
+
+def get_current_user(
+    creds: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
+) -> User:
+    if creds is None:
+        raise _credentials_error
+    user_id = decode_access_token(creds.credentials)
+    if user_id is None:
+        raise _credentials_error
+    user = db.get(User, user_id)
+    if user is None or not user.is_active:
+        raise _credentials_error
+    return user
+
+
+def require_admin(user: User = Depends(get_current_user)) -> User:
+    """Role check happens on the backend, not just by hiding frontend buttons."""
+    if user.role != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin access required")
+    return user
+
+=== app\core\rate_limit.py ===
+"""Simple in-memory sliding-window rate limiter.
+
+Limits: it lives in one process's memory, so it resets when the server
+restarts and is not shared between several server processes. That is fine
+for a college project; a production system would use Redis.
+"""
+import math
+import time
+from collections import defaultdict, deque
+from threading import Lock
+
+from fastapi import HTTPException, status
+
+
+class RateLimiter:
+    def __init__(self, max_requests: int, window_seconds: int = 60) -> None:
+        self.max_requests = max_requests
+        self.window = window_seconds
+        self._hits: dict[str, deque] = defaultdict(deque)
+        self._lock = Lock()
+
+    def check(self, key: str, now: float | None = None) -> int | None:
+        """Return None if the request is allowed, else seconds to wait."""
+        now = time.monotonic() if now is None else now
+        with self._lock:
+            if len(self._hits) > 5000:
+                self._sweep(now)
+            queue = self._hits[key]
+            cutoff = now - self.window
+            while queue and queue[0] <= cutoff:
+                queue.popleft()
+            if len(queue) >= self.max_requests:
+                return max(1, math.ceil(queue[0] + self.window - now))
+            queue.append(now)
+            return None
+
+    def _sweep(self, now: float) -> None:
+        """Drop keys with no recent requests so memory cannot grow forever."""
+        cutoff = now - self.window
+        for key in [k for k, q in self._hits.items() if not q or q[-1] <= cutoff]:
+            del self._hits[key]
+
+
+def enforce(limiter: RateLimiter, key: str) -> None:
+    retry_after = limiter.check(key)
+    if retry_after is not None:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=f"Too many requests. Please try again in {retry_after} seconds.",
+            headers={"Retry-After": str(retry_after)},
+        )

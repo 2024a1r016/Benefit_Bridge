@@ -1,0 +1,154 @@
+﻿[
+  {
+    "slug": "ladli-beti-jk",
+    "name": "Ladli Beti Scheme (Jammu and Kashmir)",
+    "short_description": "Financial assistance for girl children born on or after 1 April 2015, meant to improve the girl child sex ratio.",
+    "detailed_benefits": "A state-sponsored social assistance scheme linked to a bank account opened for the girl child, with payments over the years. Amounts and phases are set by the Social Welfare Department and have been revised, so check the current order.",
+    "category": "women_child",
+    "department": "Social Welfare Department, Jammu and Kashmir",
+    "level": "state",
+    "applicable_states": ["Jammu and Kashmir"],
+    "eligibility_text": "A girl child born on or after 1 April 2015, resident in Jammu and Kashmir, from a family within the income limit in the current government order. Coverage has been extended district by district, so confirm that your district is covered.",
+    "application_procedure": "Open the Ladli Beti account at the designated bank branch, then apply on the Social Welfare Department's online portal. The Child Development Project Officer verifies the application and the sanction follows.",
+    "application_url": "https://www.jansugam.jk.gov.in",
+    "info_url": "https://www.myscheme.gov.in/schemes/lbs",
+    "data_source": "Compiled from J&K government pages and the myScheme listing; the application portal address differs between sources. Payments have been reported delayed in some years. Not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Birth certificate of the girl child", "description": "Shows the date of birth", "is_mandatory": true},
+      {"name": "Aadhaar of the parent or guardian", "description": "For identity", "is_mandatory": true},
+      {"name": "Proof of residence in Jammu and Kashmir", "description": "Domicile or equivalent proof", "is_mandatory": true},
+      {"name": "Income certificate or ration card", "description": "Shows the family income category", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "Ladli Beti Scheme on myScheme", "url": "https://www.myscheme.gov.in/schemes/lbs", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "ab-pmjay-sehat-jk",
+    "name": "AB PM-JAY SEHAT (Jammu and Kashmir)",
+    "short_description": "Cashless health insurance cover for residents of Jammu and Kashmir, running alongside Ayushman Bharat PM-JAY.",
+    "detailed_benefits": "Health cover of up to Rs 5 lakh per family per year for hospitalisation at empanelled hospitals, usable across India.",
+    "category": "healthcare",
+    "department": "State Health Agency, Jammu and Kashmir",
+    "level": "state",
+    "applicable_states": ["Jammu and Kashmir"],
+    "eligibility_text": "Meant to cover residents of Jammu and Kashmir, including government employees and pensioners. Registration is needed to get the Ayushman card. Hospital participation has changed from time to time, so check that your hospital is currently empanelled.",
+    "application_procedure": "Check your status on the PM-JAY beneficiary portal or the Ayushman app, or visit a Common Service Centre or an empanelled hospital to get your golden card.",
+    "application_url": "https://pmjay.gov.in",
+    "info_url": "https://pmjay.gov.in",
+    "data_source": "Compiled from news reports and the PM-JAY portal; news in June 2026 reported private hospitals threatening to leave the scheme, so check current cashless availability. Not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity and registration", "is_mandatory": true},
+      {"name": "Proof of residence in Jammu and Kashmir", "description": "Shows you live in the UT", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "PM-JAY official portal", "url": "https://pmjay.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "himayat-jk",
+    "name": "HIMAYAT (skill training and placement for Jammu and Kashmir youth)",
+    "short_description": "Free placement-linked skill training for unemployed youth of Jammu and Kashmir.",
+    "detailed_benefits": "Free training of roughly 3 to 12 months in trades with market demand, with placement support. Post-placement support has been offered, with details set by the Ministry of Rural Development.",
+    "category": "employment",
+    "department": "Rural Development Department and Panchayati Raj, Jammu and Kashmir (Ministry of Rural Development scheme DDU-GKY)",
+    "level": "central",
+    "applicable_states": ["Jammu and Kashmir"],
+    "eligibility_text": "Unemployed youth of Jammu and Kashmir. Sources describe an age band of roughly 15 or 18 to 35 years and a minimum of Class 8, but rules vary by phase (DDU-GKY 2.0 applies from April 2025). Check the current notice.",
+    "application_procedure": "Register as a candidate on the Himayat portal, then choose a training centre and trade.",
+    "application_url": "https://himayat.jk.gov.in",
+    "info_url": "https://himayat.jk.gov.in",
+    "data_source": "Compiled from news reports and secondary listings that name himayat.jk.gov.in as the official portal; the address itself still needs confirming. Not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Proof of residence in Jammu and Kashmir", "description": "Domicile or equivalent proof", "is_mandatory": true},
+      {"name": "Educational certificate", "description": "Highest qualification", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "Himayat portal (address to be confirmed)", "url": "https://himayat.jk.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pmsss-jk-ladakh",
+    "name": "Prime Minister's Special Scholarship Scheme (PMSSS) for Jammu and Kashmir and Ladakh",
+    "short_description": "Scholarship for students from Jammu and Kashmir and Ladakh to study undergraduate courses outside their home Union Territory.",
+    "detailed_benefits": "Covers academic fees up to a set limit and a maintenance allowance for hostel, mess and books, depending on the course. Limits are set by AICTE and have changed between years.",
+    "category": "education",
+    "department": "AICTE, Ministry of Education",
+    "level": "central",
+    "applicable_states": ["Jammu and Kashmir", "Ladakh"],
+    "eligibility_text": "Domicile of Jammu and Kashmir or Ladakh, Class 12 passed from a recognised board in those UTs, a family income within the stated limit (Rs 8 lakh in some years), and admission through the AICTE counselling process. Check the current year's notice.",
+    "application_procedure": "Register on the AICTE PMSSS portal in the announced window, verify your documents at a facilitation centre, then attend online counselling.",
+    "application_url": "https://www.aicte-jk-scholarship-gov.in",
+    "info_url": "https://www.myscheme.gov.in/schemes/pmsss",
+    "data_source": "Compiled from the AICTE scheme leaflet, news reports and the myScheme listing; the application portal address came from news reports. Not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Domicile certificate", "description": "Of Jammu and Kashmir or Ladakh", "is_mandatory": true},
+      {"name": "Class 12 marksheet", "description": "From a recognised board", "is_mandatory": true},
+      {"name": "Income certificate", "description": "Shows family income", "is_mandatory": true},
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "PMSSS on myScheme", "url": "https://www.myscheme.gov.in/schemes/pmsss", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "umeed-jkrlm",
+    "name": "UMEED (Jammu and Kashmir Rural Livelihoods Mission)",
+    "short_description": "Self-help group based livelihood support for rural women in Jammu and Kashmir, the local version of DAY-NRLM.",
+    "detailed_benefits": "Support to form and run self-help groups, with training, bank credit linkage and help to reach markets. Services vary by block.",
+    "category": "employment",
+    "department": "Jammu and Kashmir Rural Livelihoods Mission, Rural Development Department",
+    "level": "central",
+    "applicable_states": ["Jammu and Kashmir"],
+    "eligibility_text": "Rural households in Jammu and Kashmir, mainly women who join a self-help group. Check with the block office for the current priority criteria.",
+    "application_procedure": "Contact the Block Project Manager or the JKRLM office, or the nearest self-help group in your village, to join or form a group.",
+    "application_url": "https://www.umeedjk.in",
+    "info_url": "https://www.umeedjk.in",
+    "data_source": "Compiled from a JKRLM order that names umeedjk.in and from district government pages; not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For group and loan accounts", "is_mandatory": true},
+      {"name": "Proof of residence in a rural area of Jammu and Kashmir", "description": "Shows you live in the village", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "UMEED JKRLM website", "url": "https://www.umeedjk.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "mumkin-mission-youth-jk",
+    "name": "MUMKIN (Mission Youth, Jammu and Kashmir)",
+    "short_description": "Subsidy-backed scheme that helps unemployed youth in Jammu and Kashmir buy a commercial vehicle for self-employment.",
+    "detailed_benefits": "Subsidy and bank loan support towards a small commercial vehicle, with manufacturer discounts. The subsidy has been described in different ways across years, so check the current rate.",
+    "category": "entrepreneurship",
+    "department": "Mission Youth, Jammu and Kashmir",
+    "level": "state",
+    "applicable_states": ["Jammu and Kashmir"],
+    "eligibility_text": "Unemployed residents of Jammu and Kashmir aged about 18 to 35 who hold a commercial driving licence. One benefit per person.",
+    "application_procedure": "Register and apply through the J&K e-services portal under Mission Youth, upload the documents and complete the bank loan process.",
+    "application_url": "https://www.jk.gov.in/jkeservices",
+    "info_url": "https://dipr.jk.gov.in/Prnv?n=11309",
+    "data_source": "Compiled from a J&K government press release and scheme listings; the e-services address came from a listing site. Not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Domicile certificate or ration card", "description": "Shows residence in Jammu and Kashmir", "is_mandatory": true},
+      {"name": "Commercial driving licence", "description": "Of the applicant or the driver", "is_mandatory": true},
+      {"name": "Unemployment certificate or affidavit", "description": "Shows you are unemployed", "is_mandatory": true},
+      {"name": "Passport-size photograph", "description": "Of the applicant", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "J&K government press release on MUMKIN", "url": "https://dipr.jk.gov.in/Prnv?n=11309", "source_type": "press_release"}
+    ]
+  }
+]

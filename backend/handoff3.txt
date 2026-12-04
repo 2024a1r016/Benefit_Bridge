@@ -1,0 +1,322 @@
+﻿
+=== app\api\v1\schemes.py ===
+from typing import Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from sqlalchemy import func, or_, select
+from sqlalchemy.orm import Session, selectinload
+
+from app.api.deps import require_admin
+from app.db.session import get_db
+from app.models import (
+    EligibilityRule,
+    Scheme,
+    SchemeDocument,
+    SchemeSource,
+    User,
+)
+from app.schemas.scheme import SchemeDetail, SchemePage
+from app.schemas.scheme_admin import SchemeCreate, SchemeUpdate
+
+router = APIRouter(prefix="/schemes", tags=["schemes"])
+
+CHILD_FIELDS = {"rules", "documents", "sources"}
+
+
+def _escape_like(text: str) -> str:
+    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+def _load_scheme(db: Session, scheme_id: int, only_active: bool = True) -> Scheme | None:
+    stmt = (
+        select(Scheme)
+        .options(
+            selectinload(Scheme.rules),
+            selectinload(Scheme.documents),
+            selectinload(Scheme.sources),
+        )
+        .where(Scheme.id == scheme_id)
+    )
+    if only_active:
+        stmt = stmt.where(Scheme.is_active.is_(True))
+    return db.scalar(stmt)
+
+
+@router.get("", response_model=SchemePage)
+def list_schemes(
+    q: str | None = Query(None, max_length=200, description="Text search in name and description"),
+    category: str | None = Query(None, max_length=60),
+    state: str | None = Query(None, max_length=80, description="Includes all-India schemes"),
+    level: Literal["central", "state"] | None = None,
+    verification_status: Literal["verified", "unverified", "sample"] | None = None,
+    page: int = Query(1, ge=1),
+    page_size: int = Query(10, ge=1, le=50),
+    db: Session = Depends(get_db),
+) -> SchemePage:
+    conditions = [Scheme.is_active.is_(True)]
+
+    if q and q.strip():
+        pattern = f"%{_escape_like(q.strip())}%"
+        conditions.append(
+            or_(
+                Scheme.name.ilike(pattern, escape="\\"),
+                Scheme.short_description.ilike(pattern, escape="\\"),
+            )
+        )
+    if category:
+        conditions.append(Scheme.category == category)
+    if level:
+        conditions.append(Scheme.level == level)
+    if verification_status:
+        conditions.append(Scheme.verification_status == verification_status)
+    if state:
+        conditions.append(
+            or_(
+                func.cardinality(Scheme.applicable_states) == 0,
+                Scheme.applicable_states.contains([state]),
+            )
+        )
+
+    total = db.scalar(select(func.count()).select_from(Scheme).where(*conditions)) or 0
+    items = db.scalars(
+        select(Scheme)
+        .where(*conditions)
+        .order_by(Scheme.name)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+    ).all()
+    return SchemePage(items=items, total=total, page=page, page_size=page_size)
+
+
+@router.get("/{scheme_id}", response_model=SchemeDetail)
+def get_scheme(scheme_id: int, db: Session = Depends(get_db)) -> Scheme:
+    scheme = _load_scheme(db, scheme_id)
+    if scheme is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Scheme not found")
+    return scheme
+
+
+@router.post("", response_model=SchemeDetail, status_code=status.HTTP_201_CREATED)
+def create_scheme(
+    data: SchemeCreate,
+    _: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> Scheme:
+    if db.scalar(select(Scheme).where(Scheme.slug == data.slug)):
+        raise HTTPException(status.HTTP_409_CONFLICT, "A scheme with this slug already exists")
+    payload = data.model_dump(exclude=CHILD_FIELDS)
+    scheme = Scheme(**payload)
+    scheme.rules = [EligibilityRule(**r.model_dump()) for r in data.rules]
+    scheme.documents = [SchemeDocument(**d.model_dump()) for d in data.documents]
+    scheme.sources = [SchemeSource(**s.model_dump()) for s in data.sources]
+    db.add(scheme)
+    db.commit()
+    return _load_scheme(db, scheme.id, only_active=False)
+
+
+@router.patch("/{scheme_id}", response_model=SchemeDetail)
+def update_scheme(
+    scheme_id: int,
+    data: SchemeUpdate,
+    _: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> Scheme:
+    scheme = _load_scheme(db, scheme_id, only_active=False)
+    if scheme is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Scheme not found")
+
+    changes = data.model_dump(exclude_unset=True)
+
+    # Keep the data-honesty rule: verified always needs a date.
+    new_status = changes.get("verification_status", scheme.verification_status)
+    new_date = changes.get("last_verified_date", scheme.last_verified_date)
+    if new_status == "verified" and new_date is None:
+        raise HTTPException(
+            status.HTTP_422_UNPROCESSABLE_ENTITY,
+            "A verified scheme needs a last_verified_date",
+        )
+
+    for field in ("name", "short_description", "category", "level", "applicable_states"):
+        if field in changes and changes[field] is None:
+            raise HTTPException(
+                status.HTTP_422_UNPROCESSABLE_ENTITY, f"{field} cannot be null"
+            )
+
+    if "rules" in changes:
+        scheme.rules.clear()
+    if "documents" in changes:
+        scheme.documents.clear()
+    if "sources" in changes:
+        scheme.sources.clear()
+    if CHILD_FIELDS & changes.keys():
+        db.flush()  # delete old child rows before inserting new ones
+
+    for field, value in changes.items():
+        if field in CHILD_FIELDS:
+            continue
+        setattr(scheme, field, value)
+    if "rules" in changes:
+        scheme.rules = [EligibilityRule(**r) for r in changes["rules"]]
+    if "documents" in changes:
+        scheme.documents = [SchemeDocument(**d) for d in changes["documents"]]
+    if "sources" in changes:
+        scheme.sources = [SchemeSource(**s) for s in changes["sources"]]
+
+    db.commit()
+    return _load_scheme(db, scheme.id, only_active=False)
+
+
+@router.delete("/{scheme_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_scheme(
+    scheme_id: int,
+    _: User = Depends(require_admin),
+    db: Session = Depends(get_db),
+) -> Response:
+    scheme = _load_scheme(db, scheme_id, only_active=False)
+    if scheme is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Scheme not found")
+    scheme.is_active = False  # soft delete keeps saved schemes and tracking intact
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+=== app\schemas\scheme_admin.py ===
+from datetime import date
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+RuleOperator = Literal["eq", "neq", "gte", "lte", "in", "not_in"]
+Level = Literal["central", "state"]
+VerificationStatus = Literal["verified", "unverified", "sample"]
+
+
+class RuleIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    field: str = Field(min_length=1, max_length=60)
+    operator: RuleOperator
+    value: Any
+    description: str = Field(min_length=1, max_length=255)
+    is_mandatory: bool = True
+
+
+class DocumentIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    name: str = Field(min_length=1, max_length=200)
+    description: str | None = Field(default=None, max_length=500)
+    is_mandatory: bool = True
+
+
+class SourceIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: str = Field(min_length=1, max_length=255)
+    url: str = Field(min_length=1, max_length=500, pattern=r"^https?://")
+    source_type: str | None = Field(default=None, max_length=40)
+    retrieved_on: date | None = None
+
+
+class SchemeCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    slug: str = Field(min_length=1, max_length=120, pattern=r"^[a-z0-9]+(-[a-z0-9]+)*$")
+    name: str = Field(min_length=1, max_length=255)
+    short_description: str = Field(min_length=1)
+    detailed_benefits: str | None = None
+    category: str = Field(min_length=1, max_length=60)
+    department: str | None = Field(default=None, max_length=255)
+    level: Level
+    applicable_states: list[str] = Field(default_factory=list)
+    eligibility_text: str | None = None
+    application_procedure: str | None = None
+    application_url: str | None = Field(default=None, max_length=500, pattern=r"^https?://")
+    info_url: str | None = Field(default=None, max_length=500, pattern=r"^https?://")
+    last_verified_date: date | None = None
+    data_source: str | None = Field(default=None, max_length=255)
+    verification_status: VerificationStatus = "unverified"
+    rules: list[RuleIn] = Field(default_factory=list)
+    documents: list[DocumentIn] = Field(default_factory=list)
+    sources: list[SourceIn] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def verified_needs_date(self) -> "SchemeCreate":
+        if self.verification_status == "verified" and self.last_verified_date is None:
+            raise ValueError("A verified scheme needs a last_verified_date")
+        return self
+
+
+class SchemeUpdate(BaseModel):
+    """Only the fields that are sent are changed."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: str | None = Field(default=None, min_length=1, max_length=255)
+    short_description: str | None = Field(default=None, min_length=1)
+    detailed_benefits: str | None = None
+    category: str | None = Field(default=None, min_length=1, max_length=60)
+    department: str | None = Field(default=None, max_length=255)
+    level: Level | None = None
+    applicable_states: list[str] | None = None
+    eligibility_text: str | None = None
+    application_procedure: str | None = None
+    application_url: str | None = Field(default=None, max_length=500, pattern=r"^https?://")
+    info_url: str | None = Field(default=None, max_length=500, pattern=r"^https?://")
+    last_verified_date: date | None = None
+    data_source: str | None = Field(default=None, max_length=255)
+    verification_status: VerificationStatus | None = None
+    is_active: bool | None = None
+    rules: list[RuleIn] | None = None
+    documents: list[DocumentIn] | None = None
+    sources: list[SourceIn] | None = None
+
+=== app\ai\embeddings.py ===
+"""Semantic embeddings with sentence-transformers (runs locally, free)."""
+from functools import lru_cache
+
+from app.core.config import settings
+
+
+@lru_cache(maxsize=1)
+def _model():
+    from sentence_transformers import SentenceTransformer
+
+    return SentenceTransformer(settings.embedding_model)
+
+
+def embed_text(text: str) -> list[float]:
+    vec = _model().encode(text, normalize_embeddings=True)
+    return [float(x) for x in vec]
+
+
+def scheme_text(scheme) -> str:
+    """The text we embed: name, description, benefits, eligibility, category."""
+    parts = [
+        scheme.name,
+        scheme.short_description,
+        scheme.detailed_benefits or "",
+        scheme.eligibility_text or "",
+        f"Category: {scheme.category}",
+    ]
+    return ". ".join(p for p in parts if p)
+
+=== scripts\embed_schemes.py ===
+"""Generate embeddings for all schemes.  Run:  python -m scripts.embed_schemes"""
+from sqlalchemy import select
+
+from app.ai.embeddings import embed_text, scheme_text
+from app.db.session import SessionLocal
+from app.models import Scheme
+
+
+def main() -> None:
+    with SessionLocal() as db:
+        schemes = db.scalars(select(Scheme)).all()
+        for s in schemes:
+            s.embedding = embed_text(scheme_text(s))
+        db.commit()
+        print(f"Embedded {len(schemes)} schemes.")
+
+
+if __name__ == "__main__":
+    main()

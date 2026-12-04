@@ -1,0 +1,50 @@
+ab-pmjay | apply_url | ERROR ConnectTimeout: HTTPSConnectionPool(host='pmjay.gov.in', port=443): Max retries exceeded with ur | https://pmjay.gov.in ->  | 
+ab-pmjay | info_url | ERROR ConnectTimeout: HTTPSConnectionPool(host='pmjay.gov.in', port=443): Max retries exceeded with ur | https://pmjay.gov.in ->  | 
+ab-pmjay | source | ERROR ConnectTimeout: HTTPSConnectionPool(host='pmjay.gov.in', port=443): Max retries exceeded with ur | https://pmjay.gov.in ->  | 
+ab-pmjay-sehat-jk | apply_url | ERROR ConnectTimeout: HTTPSConnectionPool(host='pmjay.gov.in', port=443): Max retries exceeded with ur | https://pmjay.gov.in ->  | 
+ab-pmjay-sehat-jk | info_url | ERROR ConnectTimeout: HTTPSConnectionPool(host='pmjay.gov.in', port=443): Max retries exceeded with ur | https://pmjay.gov.in ->  | 
+ab-pmjay-sehat-jk | source | ERROR ConnectTimeout: HTTPSConnectionPool(host='pmjay.gov.in', port=443): Max retries exceeded with ur | https://pmjay.gov.in ->  | 
+atal-pension-yojana | apply_url | ERROR SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed | https://www.jansuraksha.gov.in/Forms.aspx ->  | 
+atal-pension-yojana | info_url | ERROR SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed | https://www.jansuraksha.gov.in ->  | 
+atal-pension-yojana | source | ERROR SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed | https://www.jansuraksha.gov.in ->  | 
+ddu-gky | apply_url | ERROR ConnectionError: HTTPSConnectionPool(host='ddugky.gov.in', port=443): Max retries exceeded with u | https://ddugky.gov.in/ ->  | 
+ddu-gky | source | ERROR ConnectionError: HTTPSConnectionPool(host='ddugky.gov.in', port=443): Max retries exceeded with u | https://ddugky.gov.in/ ->  | 
+deendayal-antyodaya-yojana-nrlm | apply_url | ERROR ConnectTimeout: HTTPSConnectionPool(host='aajeevika.gov.in', port=443): Max retries exceeded wit | https://aajeevika.gov.in ->  | 
+deendayal-antyodaya-yojana-nrlm | info_url | ERROR ConnectTimeout: HTTPSConnectionPool(host='aajeevika.gov.in', port=443): Max retries exceeded wit | https://aajeevika.gov.in ->  | 
+deendayal-antyodaya-yojana-nrlm | source | ERROR ConnectTimeout: HTTPSConnectionPool(host='aajeevika.gov.in', port=443): Max retries exceeded wit | https://aajeevika.gov.in ->  | 
+janani-suraksha-yojana | info_url | ERROR ReadTimeout: HTTPSConnectionPool(host='nhm.gov.in', port=443): Read timed out. (read timeout= | https://nhm.gov.in/ ->  | 
+janani-suraksha-yojana | source | ERROR ReadTimeout: HTTPSConnectionPool(host='nhm.gov.in', port=443): Read timed out. (read timeout= | https://nhm.gov.in/ ->  | 
+kisan-credit-card | info_url | ERROR ConnectionError: HTTPSConnectionPool(host='agriculture.gov.in', port=443): Max retries exceeded w | https://agriculture.gov.in/ ->  | 
+kisan-credit-card | source | ERROR ConnectionError: HTTPSConnectionPool(host='agriculture.gov.in', port=443): Max retries exceeded w | https://agriculture.gov.in/ ->  | 
+ladli-beti-jk | apply_url | ERROR ConnectionError: HTTPSConnectionPool(host='www.jansugam.jk.gov.in', port=443): Max retries exceed | https://www.jansugam.jk.gov.in ->  | 
+mumkin-mission-youth-jk | apply_url | ERROR ConnectTimeout: HTTPSConnectionPool(host='www.jk.gov.in', port=443): Max retries exceeded with u | https://www.jk.gov.in/jkeservices ->  | 
+nsap-ignoaps | source | ERROR ConnectionError: HTTPSConnectionPool(host='nsap.nic.in', port=443): Max retries exceeded with url | https://nsap.nic.in ->  | 
+pm-jeevan-jyoti-bima-yojana | apply_url | ERROR SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed | https://www.jansuraksha.gov.in/Forms.aspx ->  | 
+pm-jeevan-jyoti-bima-yojana | info_url | ERROR SSLError: HTTPSConnectionPool(host='jansuraksha.gov.in', port=443): Max retries exceeded w | https://jansuraksha.gov.in ->  | 
+pm-jeevan-jyoti-bima-yojana | source | ERROR SSLError: HTTPSConnectionPool(host='jansuraksha.gov.in', port=443): Max retries exceeded w | https://jansuraksha.gov.in ->  | 
+pm-kisan | apply_url | ERROR SSLError: HTTPSConnectionPool(host='pmkisan.gov.in', port=443): Max retries exceeded with  | https://pmkisan.gov.in ->  | 
+pm-kisan | info_url | ERROR SSLError: HTTPSConnectionPool(host='pmkisan.gov.in', port=443): Max retries exceeded with  | https://pmkisan.gov.in ->  | 
+pm-kisan | source | ERROR SSLError: HTTPSConnectionPool(host='pmkisan.gov.in', port=443): Max retries exceeded with  | https://pmkisan.gov.in ->  | 
+pm-kisan-maandhan | apply_url | ERROR SSLError: HTTPSConnectionPool(host='pmkmy.gov.in', port=443): Max retries exceeded with ur | https://pmkmy.gov.in/ ->  | 
+pm-kisan-maandhan | info_url | ERROR SSLError: HTTPSConnectionPool(host='pmkmy.gov.in', port=443): Max retries exceeded with ur | https://pmkmy.gov.in/scheme/pmkmy ->  | 
+pm-mudra-yojana | apply_url | ERROR SSLError: HTTPSConnectionPool(host='www.mudra.org.in', port=443): Max retries exceeded wit | https://www.mudra.org.in ->  | 
+pm-mudra-yojana | info_url | ERROR SSLError: HTTPSConnectionPool(host='www.mudra.org.in', port=443): Max retries exceeded wit | https://www.mudra.org.in ->  | 
+pm-mudra-yojana | source | ERROR SSLError: HTTPSConnectionPool(host='www.mudra.org.in', port=443): Max retries exceeded wit | https://www.mudra.org.in ->  | 
+pm-poshan | info_url | ERROR SSLError: HTTPSConnectionPool(host='pmposhan.education.gov.in', port=443): Max retries exc | https://pmposhan.education.gov.in/ ->  | 
+pm-poshan | source | ERROR SSLError: HTTPSConnectionPool(host='pmposhan.education.gov.in', port=443): Max retries exc | https://pmposhan.education.gov.in/ ->  | 
+pm-suraksha-bima-yojana | apply_url | ERROR SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed | https://www.jansuraksha.gov.in/Forms.aspx ->  | 
+pm-suraksha-bima-yojana | info_url | ERROR SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed | https://www.jansuraksha.gov.in ->  | 
+pm-suraksha-bima-yojana | source | ERROR SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed | https://www.jansuraksha.gov.in ->  | 
+pm-ujjwala-yojana | apply_url | ERROR ConnectTimeout: HTTPSConnectionPool(host='www.pmuy.gov.in', port=443): Max retries exceeded with | https://www.pmuy.gov.in ->  | 
+pm-ujjwala-yojana | info_url | ERROR ConnectTimeout: HTTPSConnectionPool(host='www.pmuy.gov.in', port=443): Max retries exceeded with | https://www.pmuy.gov.in ->  | 
+pm-ujjwala-yojana | source | ERROR ConnectTimeout: HTTPSConnectionPool(host='www.pmuy.gov.in', port=443): Max retries exceeded with | https://www.pmuy.gov.in ->  | 
+pmay-gramin | apply_url | ERROR ConnectionError: HTTPSConnectionPool(host='pmayg.nic.in', port=443): Max retries exceeded with ur | https://pmayg.nic.in ->  | 
+pmay-gramin | info_url | ERROR ConnectionError: HTTPSConnectionPool(host='pmayg.nic.in', port=443): Max retries exceeded with ur | https://pmayg.nic.in ->  | 
+pmay-gramin | source | ERROR ConnectionError: HTTPSConnectionPool(host='pmayg.nic.in', port=443): Max retries exceeded with ur | https://pmayg.nic.in ->  | 
+pmkvy | apply_url | ERROR ConnectionError: HTTPSConnectionPool(host='www.pmkvyofficial.org', port=443): Max retries exceede | https://www.pmkvyofficial.org ->  | 
+pmkvy | info_url | ERROR ConnectionError: HTTPSConnectionPool(host='www.pmkvyofficial.org', port=443): Max retries exceede | https://www.pmkvyofficial.org ->  | 
+pmkvy | source | ERROR ConnectionError: HTTPSConnectionPool(host='www.pmkvyofficial.org', port=443): Max retries exceede | https://www.pmkvyofficial.org ->  | 
+tejaswini-mission-youth-jk | apply_url | ERROR ConnectTimeout: HTTPSConnectionPool(host='www.jk.gov.in', port=443): Max retries exceeded with u | https://www.jk.gov.in/jkeservices ->  | 
+umeed-jkrlm | apply_url | ERROR ConnectionError: HTTPSConnectionPool(host='www.umeedjk.in', port=443): Max retries exceeded with  | https://www.umeedjk.in ->  | 
+umeed-jkrlm | info_url | ERROR ConnectionError: HTTPSConnectionPool(host='www.umeedjk.in', port=443): Max retries exceeded with  | https://www.umeedjk.in ->  | 
+umeed-jkrlm | source | ERROR ConnectionError: HTTPSConnectionPool(host='www.umeedjk.in', port=443): Max retries exceeded with  | https://www.umeedjk.in ->  | 

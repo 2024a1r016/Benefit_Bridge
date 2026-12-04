@@ -1,0 +1,9 @@
+﻿# dogri word => hindi equivalent => status
+# Status stays "unreviewed" until a native Dogri speaker confirms the entry.
+# Do not add words you are not sure about. A short, correct list beats a long, doubtful one.
+कम्म => काम => unreviewed
+नौजवानें => युवा => unreviewed
+कुड़ियें => लड़कियों => unreviewed
+कुड़ी => लड़की => unreviewed
+वजीफा => छात्रवृत्ति => unreviewed
+लेई => के लिए => unreviewed

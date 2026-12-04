@@ -1,0 +1,156 @@
+﻿[
+  {
+    "slug": "tejaswini-mission-youth-jk",
+    "name": "Tejaswini (Mission Youth, Jammu and Kashmir)",
+    "short_description": "Self-employment support for young women in Jammu and Kashmir.",
+    "detailed_benefits": "Financial support, with bank loans, to help young women set up a livelihood unit. Details and amounts are set by Mission Youth, so check the current guidelines.",
+    "category": "entrepreneurship",
+    "department": "Mission Youth, Jammu and Kashmir",
+    "level": "state",
+    "applicable_states": ["Jammu and Kashmir"],
+    "eligibility_text": "Young women who are residents of Jammu and Kashmir. Age and other limits are set by Mission Youth, so check the current guidelines.",
+    "application_procedure": "Apply through the Mission Youth route on the J&K e-services portal. Confirm the current process with Mission Youth.",
+    "application_url": "https://www.jk.gov.in/jkeservices",
+    "info_url": "https://www.myscheme.gov.in/schemes/ttr",
+    "data_source": "Compiled from the J&K government's myScheme listing and news reports; details are thin and need checking. Not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Domicile certificate", "description": "Shows residence in Jammu and Kashmir", "is_mandatory": true},
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Business plan", "description": "If asked for by Mission Youth or the bank", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "Tejaswini on myScheme", "url": "https://www.myscheme.gov.in/schemes/ttr", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "isss-old-age-pension-jk",
+    "name": "Integrated Social Security Scheme: Old Age Pension (Jammu and Kashmir)",
+    "short_description": "Monthly pension for elderly people in Jammu and Kashmir who have little or no support.",
+    "detailed_benefits": "A monthly pension paid directly into the bank account. The amount has been revised by the government from time to time, so check the current rate.",
+    "category": "senior_citizens",
+    "department": "Social Welfare Department, Jammu and Kashmir",
+    "level": "state",
+    "applicable_states": ["Jammu and Kashmir"],
+    "eligibility_text": "Senior citizens of Jammu and Kashmir from households below the poverty line. A district Social Welfare page lists 60 years for men and 55 years for women, but check the current rules.",
+    "application_procedure": "Apply through the District or Tehsil Social Welfare Officer. The Director of Social Welfare sanctions eligible cases.",
+    "application_url": "https://socialwelfarekashmir.jk.gov.in",
+    "info_url": "https://www.myscheme.gov.in/schemes/isss-oap",
+    "data_source": "Compiled from the myScheme listing and a district Social Welfare page; not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Age proof", "description": "Shows you meet the age rule", "is_mandatory": true},
+      {"name": "BPL or ration card", "description": "Shows the household category", "is_mandatory": true},
+      {"name": "Bank passbook", "description": "For pension transfer", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "ISSS Old Age Pension on myScheme", "url": "https://www.myscheme.gov.in/schemes/isss-oap", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "isss-disability-pension-jk",
+    "name": "Integrated Social Security Scheme: Pension for Persons with Disabilities (Jammu and Kashmir)",
+    "short_description": "Monthly pension for physically challenged persons in Jammu and Kashmir who have limited income.",
+    "detailed_benefits": "A monthly pension paid directly into the bank account. The amount has been revised from time to time, so check the current rate.",
+    "category": "disability",
+    "department": "Social Welfare Department, Jammu and Kashmir",
+    "level": "state",
+    "applicable_states": ["Jammu and Kashmir"],
+    "eligibility_text": "Persons with disabilities who are residents of Jammu and Kashmir and meet the disability and income criteria in the Social Welfare Department's rules.",
+    "application_procedure": "Apply through the District or Tehsil Social Welfare Officer with the disability certificate.",
+    "application_url": "https://socialwelfarekashmir.jk.gov.in",
+    "info_url": "https://www.myscheme.gov.in/schemes/isss-ppcp",
+    "data_source": "Compiled from the myScheme listing; not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Disability certificate", "description": "Issued by the competent medical authority", "is_mandatory": true},
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Income or BPL proof", "description": "Shows the household category", "is_mandatory": true},
+      {"name": "Bank passbook", "description": "For pension transfer", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "ISSS Pension for Physically Challenged Persons on myScheme", "url": "https://www.myscheme.gov.in/schemes/isss-ppcp", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "isss-women-in-distress-jk",
+    "name": "Integrated Social Security Scheme: Pension for Women in Distress (Jammu and Kashmir)",
+    "short_description": "Monthly pension for widows, divorcees and women in distress in Jammu and Kashmir.",
+    "detailed_benefits": "A monthly pension paid directly into the bank account. The amount has been revised from time to time, so check the current rate.",
+    "category": "women_child",
+    "department": "Social Welfare Department, Jammu and Kashmir",
+    "level": "state",
+    "applicable_states": ["Jammu and Kashmir"],
+    "eligibility_text": "Women in distress who are residents of Jammu and Kashmir, within the age and income rules of the scheme. One listing site mentions 40 to 79 years, so check the official rules.",
+    "application_procedure": "Apply through the District or Tehsil Social Welfare Officer. Applications are processed by the Social Welfare Department.",
+    "application_url": "https://socialwelfarekashmir.jk.gov.in",
+    "info_url": "https://www.myscheme.gov.in/schemes/isss-wid",
+    "data_source": "Compiled from the myScheme listing and a scheme listing site; not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Proof of widowhood, divorce or distress", "description": "As applicable to your case", "is_mandatory": true},
+      {"name": "Proof of residence in Jammu and Kashmir", "description": "Domicile or equivalent proof", "is_mandatory": true},
+      {"name": "Bank passbook", "description": "For pension transfer", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "ISSS Women in Distress on myScheme", "url": "https://www.myscheme.gov.in/schemes/isss-wid", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "marriage-assistance-poor-girls-jk",
+    "name": "State Marriage Assistance Scheme for Poor Girls (Jammu and Kashmir)",
+    "short_description": "Financial assistance towards the marriage of girls from poor families in Jammu and Kashmir.",
+    "detailed_benefits": "A one-time grant from the Social Welfare Department. The amount is set by the government, and payments have been reported as delayed in some years.",
+    "category": "women_child",
+    "department": "Social Welfare Department, Jammu and Kashmir",
+    "level": "state",
+    "applicable_states": ["Jammu and Kashmir"],
+    "eligibility_text": "Girls from poor families who are residents of Jammu and Kashmir, subject to the age and income conditions in the current order.",
+    "application_procedure": "Apply through the Social Welfare Department. See the myScheme page for the current process.",
+    "application_url": null,
+    "info_url": "https://www.myscheme.gov.in/schemes/smaspg",
+    "data_source": "Compiled from the J&K government's myScheme listing and news reports; the application route needs checking. Not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Age proof", "description": "Of the bride", "is_mandatory": true},
+      {"name": "Income or BPL proof", "description": "Shows the family is eligible", "is_mandatory": true},
+      {"name": "Proof of residence in Jammu and Kashmir", "description": "Domicile or equivalent proof", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "State Marriage Assistance Scheme on myScheme", "url": "https://www.myscheme.gov.in/schemes/smaspg", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "credit-card-artisans-weavers-jk",
+    "name": "Credit Card Scheme for Artisans and Weavers (Jammu and Kashmir)",
+    "short_description": "Credit support for artisans and weavers in Jammu and Kashmir, run by the Handicrafts and Handloom Department.",
+    "detailed_benefits": "Credit for craft and handloom work. The credit limit and terms are set by the department and the partner banks, so check the myScheme page.",
+    "category": "entrepreneurship",
+    "department": "Handicrafts and Handloom Department, Jammu and Kashmir",
+    "level": "state",
+    "applicable_states": ["Jammu and Kashmir"],
+    "eligibility_text": "Artisans and weavers connected to the Jammu and Kashmir Handicrafts and Handloom Department. Check the myScheme page for the criteria.",
+    "application_procedure": "See the myScheme page for the current process, or ask the district Handicrafts and Handloom office.",
+    "application_url": null,
+    "info_url": "https://www.myscheme.gov.in/schemes/cccsaw",
+    "data_source": "Compiled from the J&K government's myScheme listing, which gave the scheme name and department only. Details need checking. Not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Artisan or weaver registration", "description": "As asked by the department", "is_mandatory": false},
+      {"name": "Bank account details", "description": "For the credit account", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "Credit Card Scheme for Artisans and Weavers on myScheme", "url": "https://www.myscheme.gov.in/schemes/cccsaw", "source_type": "portal"}
+    ]
+  }
+]

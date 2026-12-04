@@ -1,0 +1,66 @@
+21 of 50 unique links need a look
+
+== ERROR: 21 unique links ==
+https://pmjay.gov.in
+   ->  |  | ConnectTimeout: HTTPSConnectionPool(host='pmjay.gov.in', port=443): Max retries exceeded with ur
+   used by 2 scheme(s): ab-pmjay, ab-pmjay-sehat-jk
+https://www.jansuraksha.gov.in
+   ->  |  | SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed
+   used by 2 scheme(s): atal-pension-yojana, pm-suraksha-bima-yojana
+https://ddugky.gov.in/
+   ->  |  | ConnectionError: HTTPSConnectionPool(host='ddugky.gov.in', port=443): Max retries exceeded with u
+   used by 1 scheme(s): ddu-gky
+https://aajeevika.gov.in
+   ->  |  | ConnectTimeout: HTTPSConnectionPool(host='aajeevika.gov.in', port=443): Max retries exceeded wit
+   used by 1 scheme(s): deendayal-antyodaya-yojana-nrlm
+https://agriculture.gov.in/
+   ->  |  | ConnectionError: HTTPSConnectionPool(host='agriculture.gov.in', port=443): Max retries exceeded w
+   used by 1 scheme(s): kisan-credit-card
+https://www.jansugam.jk.gov.in
+   ->  |  | ConnectionError: HTTPSConnectionPool(host='www.jansugam.jk.gov.in', port=443): Max retries exceed
+   used by 1 scheme(s): ladli-beti-jk
+https://nrega.dord.gov.in/
+   ->  |  | ReadTimeout: HTTPSConnectionPool(host='nrega.dord.gov.in', port=443): Read timed out. (read t
+   used by 1 scheme(s): mgnrega
+https://www.jk.gov.in/jkeservices
+   ->  |  | ConnectionError: HTTPSConnectionPool(host='www.jk.gov.in', port=443): Max retries exceeded with u
+   used by 2 scheme(s): mumkin-mission-youth-jk, tejaswini-mission-youth-jk
+https://www.npstrust.org.in/
+   ->  |  | ConnectTimeout: HTTPSConnectionPool(host='www.npstrust.org.in', port=443): Max retries exceeded 
+   used by 1 scheme(s): national-pension-system
+https://scholarships.gov.in
+   ->  |  | ConnectTimeout: HTTPSConnectionPool(host='scholarships.gov.in', port=443): Max retries exceeded 
+   used by 2 scheme(s): national-scholarship-portal, post-matric-scholarship-sc
+https://nsap.nic.in
+   ->  |  | ConnectionError: HTTPSConnectionPool(host='nsap.nic.in', port=443): Max retries exceeded with url
+   used by 1 scheme(s): nsap-ignoaps
+https://jansuraksha.gov.in
+   ->  |  | SSLError: HTTPSConnectionPool(host='jansuraksha.gov.in', port=443): Max retries exceeded w
+   used by 1 scheme(s): pm-jeevan-jyoti-bima-yojana
+https://pmkisan.gov.in
+   ->  |  | SSLError: HTTPSConnectionPool(host='pmkisan.gov.in', port=443): Max retries exceeded with 
+   used by 1 scheme(s): pm-kisan
+https://www.mudra.org.in
+   ->  |  | SSLError: HTTPSConnectionPool(host='www.mudra.org.in', port=443): Max retries exceeded wit
+   used by 1 scheme(s): pm-mudra-yojana
+https://pmposhan.education.gov.in/
+   ->  |  | SSLError: HTTPSConnectionPool(host='pmposhan.education.gov.in', port=443): Max retries exc
+   used by 1 scheme(s): pm-poshan
+https://www.pmuy.gov.in
+   ->  |  | ConnectTimeout: HTTPSConnectionPool(host='www.pmuy.gov.in', port=443): Max retries exceeded with
+   used by 1 scheme(s): pm-ujjwala-yojana
+https://scholarships.gov.in/
+   ->  |  | ConnectTimeout: HTTPSConnectionPool(host='scholarships.gov.in', port=443): Max retries exceeded 
+   used by 1 scheme(s): pm-yasasvi-scholarship
+https://pmayg.nic.in
+   ->  |  | ConnectionError: HTTPSConnectionPool(host='pmayg.nic.in', port=443): Max retries exceeded with ur
+   used by 1 scheme(s): pmay-gramin
+https://pmay-urban.gov.in/
+   ->  |  | ConnectTimeout: HTTPSConnectionPool(host='pmay-urban.gov.in', port=443): Max retries exceeded wi
+   used by 1 scheme(s): pmay-urban
+https://www.pmkvyofficial.org
+   ->  |  | ConnectionError: HTTPSConnectionPool(host='www.pmkvyofficial.org', port=443): Max retries exceede
+   used by 1 scheme(s): pmkvy
+https://www.umeedjk.in
+   ->  |  | ConnectionError: HTTPSConnectionPool(host='www.umeedjk.in', port=443): Max retries exceeded with 
+   used by 1 scheme(s): umeed-jkrlm

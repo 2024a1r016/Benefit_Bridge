@@ -1,0 +1,214 @@
+﻿=== lib/types.ts ===
+export type UserOut = {
+  id: number;
+  email: string;
+  full_name: string;
+  role: string;
+  created_at: string;
+};
+
+export type TokenOut = {
+  access_token: string;
+  token_type: string;
+};
+
+export type Dashboard = {
+  total_active_schemes: number;
+  saved_schemes_count: number;
+  applications: {
+    total: number;
+    by_status: Record<string, number>;
+  };
+  profile: {
+    exists: boolean;
+    completeness_percent: number;
+    filled_fields: number;
+    total_fields: number;
+    missing_fields: string[];
+  };
+  note: string;
+};
+
+export type SchemeSummary = {
+  id: number;
+  slug: string;
+  name: string;
+  short_description: string;
+  category: string;
+  level: string;
+  department: string | null;
+  applicable_states: string[];
+  verification_status: string;
+  last_verified_date: string | null;
+};
+
+export type SchemePage = {
+  items: SchemeSummary[];
+  total: number;
+  page: number;
+  page_size: number;
+};
+
+export type EligibilityRule = {
+  id: number;
+  field: string;
+  operator: string;
+  value: unknown;
+  description: string;
+  is_mandatory: boolean;
+};
+
+export type SchemeDocument = {
+  id: number;
+  name: string;
+  description: string | null;
+  is_mandatory: boolean;
+};
+
+export type SchemeSource = {
+  id: number;
+  title: string;
+  url: string;
+  source_type: string | null;
+  retrieved_on: string | null;
+};
+
+export type SchemeDetail = SchemeSummary & {
+  detailed_benefits: string | null;
+  eligibility_text: string | null;
+  application_procedure: string | null;
+  application_url: string | null;
+  info_url: string | null;
+  data_source: string | null;
+  rules: EligibilityRule[];
+  documents: SchemeDocument[];
+  sources: SchemeSource[];
+};
+
+export type SearchHit = {
+  scheme: SchemeSummary;
+  similarity: number;
+  why: string;
+};
+
+export type SearchResponse = {
+  query: string;
+  hits: SearchHit[];
+  note: string;
+};
+
+export type SavedScheme = {
+  id: number;
+  scheme_id: number;
+  created_at: string;
+  scheme: SchemeSummary;
+};
+
+=== lib/api.ts ===
+import { clearToken, getToken } from "./auth";
+
+export const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8001/api/v1";
+
+export class ApiError extends Error {
+  status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+type Detail = { loc?: unknown[]; msg?: string };
+
+// FastAPI sends errors as {"detail": "text"} or {"detail": [{loc, msg}, ...]}.
+function messageFrom(body: unknown, fallback: string): string {
+  if (body && typeof body === "object" && "detail" in body) {
+    const detail = (body as { detail: unknown }).detail;
+    if (typeof detail === "string") return detail;
+    if (Array.isArray(detail)) {
+      return (detail as Detail[])
+        .map((item) => {
+          const field = Array.isArray(item.loc)
+            ? item.loc.filter((part) => part !== "body").join(".")
+            : "";
+          const text = item.msg ?? "Invalid input";
+          return field ? `${field}: ${text}` : text;
+        })
+        .join("; ");
+    }
+  }
+  return fallback;
+}
+
+type Options = {
+  method?: string;
+  body?: unknown;
+  auth?: boolean;
+};
+
+export async function api<T>(path: string, options: Options = {}): Promise<T> {
+  const { method = "GET", body, auth = true } = options;
+
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const token = getToken();
+  if (auth && token) headers["Authorization"] = `Bearer ${token}`;
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      method,
+      headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new ApiError(
+      0,
+      "Cannot reach the server. Is the backend running on port 8001?"
+    );
+  }
+
+  if (response.status === 204) return undefined as T;
+
+  let data: unknown = null;
+  try {
+    data = await response.json();
+  } catch {
+    data = null;
+  }
+
+  if (!response.ok) {
+    // Tokens last 60 minutes; an expired one is removed so the user logs in again.
+    if (response.status === 401 && auth) clearToken();
+    throw new ApiError(
+      response.status,
+      messageFrom(data, `Request failed (${response.status})`)
+    );
+  }
+  return data as T;
+}
+
+=== components/VerificationBadge.tsx ===
+export default function VerificationBadge({ status }: { status: string }) {
+  const styles: Record<string, string> = {
+    verified: "bg-green-100 text-green-800 border-green-300",
+    unverified: "bg-amber-100 text-amber-900 border-amber-300",
+    sample: "bg-gray-100 text-gray-700 border-gray-300",
+  };
+  const labels: Record<string, string> = {
+    verified: "Verified",
+    unverified: "Not yet verified",
+    sample: "Sample data",
+  };
+  return (
+    <span
+      className={`inline-block rounded border px-2 py-0.5 text-xs font-medium ${
+        styles[status] ?? styles.sample
+      }`}
+    >
+      {labels[status] ?? status}
+    </span>
+  );
+}
+

@@ -1,0 +1,223 @@
+﻿=== FILES ===
+app\main.py
+app\__init__.py
+app\ai\embeddings.py
+app\ai\__init__.py
+app\api\deps.py
+app\api\__init__.py
+app\api\v1\auth.py
+app\api\v1\profile.py
+app\api\v1\recommendations.py
+app\api\v1\schemes.py
+app\api\v1\search.py
+app\api\v1\__init__.py
+app\core\config.py
+app\core\security.py
+app\core\__init__.py
+app\db\base.py
+app\db\session.py
+app\db\__init__.py
+app\models\profile.py
+app\models\scheme.py
+app\models\tracking.py
+app\models\user.py
+app\models\__init__.py
+app\repositories\__init__.py
+app\schemas\profile.py
+app\schemas\recommendation.py
+app\schemas\scheme.py
+app\schemas\scheme_admin.py
+app\schemas\search.py
+app\schemas\user.py
+app\schemas\__init__.py
+app\services\chat.py
+app\services\eligibility.py
+app\services\recommendation.py
+app\services\__init__.py
+app\tests\test_chat.py
+app\tests\test_eligibility.py
+app\tests\__init__.py
+
+=== app\api\deps.py ===
+from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy.orm import Session
+
+from app.core.security import decode_access_token
+from app.db.session import get_db
+from app.models import User
+
+bearer_scheme = HTTPBearer(auto_error=False)
+
+_credentials_error = HTTPException(
+    status_code=status.HTTP_401_UNAUTHORIZED,
+    detail="Not authenticated",
+    headers={"WWW-Authenticate": "Bearer"},
+)
+
+
+def get_current_user(
+    creds: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
+) -> User:
+    if creds is None:
+        raise _credentials_error
+    user_id = decode_access_token(creds.credentials)
+    if user_id is None:
+        raise _credentials_error
+    user = db.get(User, user_id)
+    if user is None or not user.is_active:
+        raise _credentials_error
+    return user
+
+
+def require_admin(user: User = Depends(get_current_user)) -> User:
+    """Role check happens on the backend, not just by hiding frontend buttons."""
+    if user.role != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin access required")
+    return user
+
+=== app\api\v1\search.py ===
+from fastapi import APIRouter, Depends
+from sqlalchemy import func, or_, select
+from sqlalchemy.orm import Session
+
+from app.ai.embeddings import embed_text
+from app.db.session import get_db
+from app.models import Scheme
+from app.schemas.search import SearchHit, SearchRequest, SearchResponse
+
+router = APIRouter(prefix="/search", tags=["search"])
+
+NOTE = (
+    "Similarity measures how close a scheme's text is to your query in meaning. "
+    "It is not a probability of being eligible."
+)
+
+
+@router.post("", response_model=SearchResponse)
+def semantic_search(data: SearchRequest, db: Session = Depends(get_db)) -> SearchResponse:
+    query_vec = embed_text(data.query)
+    distance = Scheme.embedding.cosine_distance(query_vec)
+
+    conditions = [Scheme.is_active.is_(True), Scheme.embedding.is_not(None)]
+    if data.category:
+        conditions.append(Scheme.category == data.category)
+    if data.state:
+        conditions.append(
+            or_(
+                func.cardinality(Scheme.applicable_states) == 0,
+                Scheme.applicable_states.contains([data.state]),
+            )
+        )
+
+    rows = db.execute(
+        select(Scheme, distance.label("distance"))
+        .where(*conditions)
+        .order_by(distance)
+        .limit(data.limit)
+    ).all()
+
+    hits = [
+        SearchHit(
+            scheme=scheme,
+            similarity=round(1 - float(dist), 4),
+            why=f"Closest in meaning to your query (category: {scheme.category}).",
+        )
+        for scheme, dist in rows
+    ]
+    return SearchResponse(query=data.query, hits=hits, note=NOTE)
+
+=== app\core\config.py ===
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# backend/app/core/config.py -> parents[3] is the repo root, where .env lives
+ROOT_DIR = Path(__file__).resolve().parents[3]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=ROOT_DIR / ".env", env_file_encoding="utf-8", extra="ignore"
+    )
+
+    database_url: str
+    app_env: str = "development"
+    cors_origins: str = "http://localhost:3000"
+
+    secret_key: str = "change-me"
+    access_token_expire_minutes: int = 60
+
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    llm_provider: str = "none"
+    llm_api_key: str = ""
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+
+settings = Settings()
+
+=== app\main.py ===
+from fastapi import Depends, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+from app.api.v1 import auth, profile, recommendations, schemes, search
+from app.core.config import settings
+from app.db.session import get_db
+
+app = FastAPI(
+    title="Citizen Benefit and Opportunity Navigator API",
+    version="0.6.0",
+    description="Informational tool only. Not an official government eligibility decision.",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=settings.cors_origin_list,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
+    allow_headers=["Authorization", "Content-Type"],
+)
+
+app.include_router(auth.router, prefix="/api/v1")
+app.include_router(profile.router, prefix="/api/v1")
+app.include_router(schemes.router, prefix="/api/v1")
+app.include_router(recommendations.router, prefix="/api/v1")
+app.include_router(search.router, prefix="/api/v1")
+
+
+@app.get("/api/v1/health", tags=["system"])
+def health(db: Session = Depends(get_db)) -> dict:
+    db.execute(text("SELECT 1"))
+    return {"status": "ok", "database": "connected", "env": settings.app_env}
+
+=== app\schemas\search.py ===
+from pydantic import BaseModel, ConfigDict, Field
+
+from app.schemas.scheme import SchemeSummary
+
+
+class SearchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    query: str = Field(min_length=2, max_length=300)
+    category: str | None = Field(default=None, max_length=60)
+    state: str | None = Field(default=None, max_length=80)
+    limit: int = Field(default=5, ge=1, le=20)
+
+
+class SearchHit(BaseModel):
+    scheme: SchemeSummary
+    similarity: float
+    why: str
+
+
+class SearchResponse(BaseModel):
+    query: str
+    hits: list[SearchHit]
+    note: str

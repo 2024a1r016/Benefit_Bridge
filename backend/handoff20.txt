@@ -1,0 +1,423 @@
+﻿
+=== src\app\chat\page.tsx ===
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { api, ApiError } from "@/lib/api";
+import { getToken } from "@/lib/auth";
+import VerificationBadge from "@/components/VerificationBadge";
+
+type Source = {
+  name: string;
+  official_url: string | null;
+  verification_status: string;
+  similarity: number;
+};
+
+type ChatReply = {
+  found: boolean;
+  answer_mode: string;
+  answer: string;
+  sources: Source[];
+  disclaimer: string;
+};
+
+type Turn =
+  | { role: "user"; text: string }
+  | { role: "bot"; reply: ChatReply }
+  | { role: "error"; text: string };
+
+const EXAMPLES = [
+  "Which scholarships might suit me?",
+  "What documents are needed for PM-KISAN?",
+  "Where can I apply for a pension scheme?",
+];
+
+function BotMessage({ reply }: { reply: ChatReply }) {
+  return (
+    <div className="rounded border border-gray-200 bg-white p-3">
+      <p className="whitespace-pre-wrap text-sm">{reply.answer}</p>
+
+      {!reply.found && (
+        <p className="mt-2 text-xs text-amber-800">
+          Nothing in our scheme records matched this question closely enough.
+        </p>
+      )}
+
+      {reply.sources.length > 0 && (
+        <div className="mt-3">
+          <p className="text-sm font-medium">Sources (from our scheme records)</p>
+          <ul className="mt-1 space-y-1">
+            {reply.sources.map((s, i) => (
+              <li key={i} className="flex flex-wrap items-center gap-2 text-sm">
+                <span>{s.name}</span>
+                <VerificationBadge status={s.verification_status} />
+                {s.official_url && (
+                  <a
+                    href={s.official_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-blue-700 underline"
+                  >
+                    Official site
+                  </a>
+                )}
+                <span className="text-xs text-gray-500">
+                  match {s.similarity.toFixed(2)} (closeness of meaning, not eligibility)
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <p className="mt-3 text-xs text-gray-500">
+        {reply.answer_mode === "llm"
+          ? "Answer written by an AI model from the records above."
+          : "Answer built from the records above (no AI model used)."}{" "}
+        {reply.disclaimer}
+      </p>
+    </div>
+  );
+}
+
+export default function ChatPage() {
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(true);
+  const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!getToken()) setLoggedIn(false);
+  }, []);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [turns, busy]);
+
+  async function send(text: string) {
+    const message = text.trim();
+    if (message.length < 2 || busy) return;
+    setInput("");
+    setBusy(true);
+    setTurns((t) => [...t, { role: "user", text: message }]);
+    try {
+      const reply = await api<ChatReply>("/chat", {
+        method: "POST",
+        body: { message },
+      });
+      setTurns((t) => [...t, { role: "bot", reply }]);
+    } catch (e) {
+      let msg = e instanceof Error ? e.message : "Something went wrong.";
+      if (e instanceof ApiError && e.status === 401) {
+        setLoggedIn(false);
+        msg = "Your session expired. Please log in again.";
+      } else if (e instanceof ApiError && e.status === 429) {
+        msg = "Too many questions in a short time. Please wait a minute and try again.";
+      }
+      setTurns((t) => [...t, { role: "error", text: msg }]);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    send(input);
+  }
+
+  if (!loggedIn)
+    return (
+      <div className="mx-auto max-w-3xl p-6">
+        <p>
+          Please{" "}
+          <Link href="/login" className="text-blue-700 underline">
+            log in
+          </Link>{" "}
+          to use the scheme assistant.
+        </p>
+      </div>
+    );
+
+  return (
+    <div className="mx-auto max-w-3xl p-6">
+      <h1 className="text-2xl font-bold">Scheme assistant</h1>
+
+      <div className="mt-3 rounded border border-blue-200 bg-blue-50 p-3 text-sm text-blue-900">
+        Ask about the schemes in our database. Answers use only our stored scheme
+        records and always list their sources. If we have no matching record, the
+        assistant says so instead of guessing. It does not decide eligibility and
+        never needs your personal details.
+      </div>
+
+      {turns.length === 0 && (
+        <div className="mt-4">
+          <p className="text-sm text-gray-600">Try one of these:</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {EXAMPLES.map((ex) => (
+              <button
+                key={ex}
+                type="button"
+                onClick={() => send(ex)}
+                disabled={busy}
+                className="rounded border border-gray-300 px-3 py-1 text-sm hover:bg-gray-50 disabled:opacity-60"
+              >
+                {ex}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-4 space-y-3">
+        {turns.map((t, i) => {
+          if (t.role === "user")
+            return (
+              <div key={i} className="ml-auto max-w-[85%] rounded bg-blue-700 p-3 text-sm text-white">
+                {t.text}
+              </div>
+            );
+          if (t.role === "error")
+            return (
+              <p key={i} className="text-sm text-red-700">
+                {t.text}
+              </p>
+            );
+          return <BotMessage key={i} reply={t.reply} />;
+        })}
+        {busy && <p className="text-sm text-gray-600">Looking through the scheme records...</p>}
+        <div ref={endRef} />
+      </div>
+
+      <form onSubmit={onSubmit} className="mt-4 flex gap-2">
+        <input
+          className="w-full rounded border border-gray-300 p-2"
+          value={input}
+          maxLength={500}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Ask about a scheme..."
+          aria-label="Your question"
+        />
+        <button
+          type="submit"
+          disabled={busy || input.trim().length < 2}
+          className="rounded bg-blue-700 px-4 py-2 text-white disabled:opacity-60"
+        >
+          Ask
+        </button>
+      </form>
+    </div>
+  );
+}
+
+=== src\components\Voice.tsx ===
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+export const VOICE_LANGS: { code: string; label: string }[] = [
+  { code: "en-IN", label: "English" },
+  { code: "hi-IN", label: "हिन्दी (Hindi)" },
+  { code: "ur-PK", label: "اردو (Urdu)" },
+];
+
+type RecResult = { transcript: string };
+type RecEvent = { results: ArrayLike<ArrayLike<RecResult>> };
+type Recognition = {
+  lang: string;
+  interimResults: boolean;
+  maxAlternatives: number;
+  continuous: boolean;
+  onresult: ((e: RecEvent) => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+type RecognitionCtor = new () => Recognition;
+
+function getRecognitionCtor(): RecognitionCtor | null {
+  const w = window as unknown as {
+    SpeechRecognition?: RecognitionCtor;
+    webkitSpeechRecognition?: RecognitionCtor;
+  };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+}
+
+function MicIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+      strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <rect x="9" y="3" width="6" height="11" rx="3" />
+      <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+    </svg>
+  );
+}
+
+function SpeakerIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+      strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M4 9v6h4l5 4V5L8 9H4z" />
+      <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" />
+    </svg>
+  );
+}
+
+// Microphone button plus a language picker. Calls onText with what was heard.
+export function VoiceInput({
+  onText,
+  onLangChange,
+}: {
+  onText: (text: string) => void;
+  onLangChange?: (lang: string) => void;
+}) {
+  const [supported, setSupported] = useState(true);
+  const [lang, setLang] = useState("en-IN");
+  const [listening, setListening] = useState(false);
+  const [message, setMessage] = useState("");
+  const recRef = useRef<Recognition | null>(null);
+
+  useEffect(() => {
+    setSupported(getRecognitionCtor() !== null);
+    return () => recRef.current?.stop();
+  }, []);
+
+  function changeLang(code: string) {
+    setLang(code);
+    onLangChange?.(code);
+  }
+
+  function toggle() {
+    setMessage("");
+    if (listening) {
+      recRef.current?.stop();
+      return;
+    }
+    const Ctor = getRecognitionCtor();
+    if (!Ctor) return;
+    const rec = new Ctor();
+    rec.lang = lang;
+    rec.interimResults = false;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = (e) => {
+      const text = e.results[0]?.[0]?.transcript?.trim();
+      if (text) onText(text);
+      else setMessage("I could not hear anything. Please try again.");
+    };
+    rec.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed")
+        setMessage("Microphone permission was blocked. Allow it in the browser address bar.");
+      else if (e.error === "no-speech")
+        setMessage("I could not hear anything. Please try again.");
+      else if (e.error === "language-not-supported")
+        setMessage("This browser cannot recognise that language.");
+      else if (e.error === "network")
+        setMessage("Voice recognition needs an internet connection.");
+      else setMessage("Voice input did not work. You can type instead.");
+    };
+    rec.onend = () => setListening(false);
+    recRef.current = rec;
+    try {
+      rec.start();
+      setListening(true);
+    } catch {
+      setMessage("Voice input could not start. Please try again.");
+    }
+  }
+
+  if (!supported)
+    return (
+      <p className="text-xs text-gray-500">
+        Voice input needs Google Chrome or Microsoft Edge. You can type instead.
+      </p>
+    );
+
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        onClick={toggle}
+        aria-pressed={listening}
+        aria-label={listening ? "Stop listening" : "Speak your question"}
+        className={`btn-press flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium ${
+          listening
+            ? "border-red-300 bg-red-50 text-red-700"
+            : "border-orange-300 bg-white text-orange-800 hover:bg-orange-50"
+        }`}
+      >
+        <MicIcon />
+        {listening ? "Listening... tap to stop" : "Speak"}
+      </button>
+      <select
+        aria-label="Voice language"
+        value={lang}
+        onChange={(e) => changeLang(e.target.value)}
+        className="rounded-xl border border-orange-200 bg-white px-2 py-2 text-sm"
+      >
+        {VOICE_LANGS.map((l) => (
+          <option key={l.code} value={l.code}>
+            {l.label}
+          </option>
+        ))}
+      </select>
+      {message && <span className="text-xs text-red-700">{message}</span>}
+    </div>
+  );
+}
+
+// Reads the given text aloud using a voice installed on the computer.
+export function SpeakButton({ text, lang = "en-IN" }: { text: string; lang?: string }) {
+  const [speaking, setSpeaking] = useState(false);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    return () => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window)
+        window.speechSynthesis.cancel();
+    };
+  }, []);
+
+  function toggle() {
+    setMessage("");
+    if (!("speechSynthesis" in window)) {
+      setMessage("Reading aloud is not available in this browser.");
+      return;
+    }
+    const synth = window.speechSynthesis;
+    if (speaking) {
+      synth.cancel();
+      setSpeaking(false);
+      return;
+    }
+    const prefix = lang.split("-")[0];
+    const hasVoice = synth.getVoices().some((v) => v.lang.toLowerCase().startsWith(prefix));
+    if (!hasVoice && synth.getVoices().length > 0)
+      setMessage("No voice for this language is installed on this computer, so it may sound wrong.");
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.onend = () => setSpeaking(false);
+    u.onerror = () => setSpeaking(false);
+    synth.cancel();
+    synth.speak(u);
+    setSpeaking(true);
+  }
+
+  return (
+    <span className="inline-flex flex-wrap items-center gap-2">
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={speaking ? "Stop reading aloud" : "Read this aloud"}
+        className="btn-press inline-flex items-center gap-1 rounded-lg border border-orange-200 bg-white px-2 py-1 text-xs font-medium text-orange-800 hover:bg-orange-50"
+      >
+        <SpeakerIcon />
+        {speaking ? "Stop" : "Listen"}
+      </button>
+      {message && <span className="text-xs text-amber-800">{message}</span>}
+    </span>
+  );
+}

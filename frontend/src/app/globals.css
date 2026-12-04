@@ -1,0 +1,135 @@
+﻿@import "tailwindcss";
+
+/* Warm palette. Tailwind's blue scale is re-pointed to saffron/terracotta and
+   gray/slate to warm cream-brown neutrals, so every existing page picks up the
+   new look without any change to its code. */
+@theme {
+  --color-blue-50: #fff7ed;
+  --color-blue-100: #ffedd5;
+  --color-blue-200: #fed7aa;
+  --color-blue-300: #fdba74;
+  --color-blue-400: #fb923c;
+  --color-blue-500: #f97316;
+  --color-blue-600: #ea580c;
+  --color-blue-700: #c2410c;
+  --color-blue-800: #9a3412;
+  --color-blue-900: #7c2d12;
+  --color-blue-950: #431407;
+
+  --color-gray-50: #fdf8f2;
+  --color-gray-100: #f7efe4;
+  --color-gray-200: #ecdfd0;
+  --color-gray-300: #d9c8b4;
+  --color-gray-400: #a8967f;
+  --color-gray-500: #7a6a58;
+  --color-gray-600: #5c4e40;
+  --color-gray-700: #45392e;
+  --color-gray-800: #2f261e;
+  --color-gray-900: #20180f;
+  --color-gray-950: #120d08;
+
+  --color-slate-50: #fdf8f2;
+  --color-slate-100: #f7efe4;
+  --color-slate-200: #ecdfd0;
+  --color-slate-300: #d9c8b4;
+  --color-slate-400: #a8967f;
+  --color-slate-500: #7a6a58;
+  --color-slate-600: #5c4e40;
+  --color-slate-700: #45392e;
+  --color-slate-800: #2f261e;
+  --color-slate-900: #20180f;
+  --color-slate-950: #120d08;
+}
+
+:root {
+  --background: #fff9f2;
+  --foreground: #20180f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(1100px 420px at 50% -120px, #ffe6cc 0%, transparent 70%),
+    var(--background);
+  background-repeat: no-repeat;
+  color: var(--foreground);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Warm serif headings (Georgia ships with Windows, so nothing to download) */
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.01em;
+}
+
+/* Visible keyboard focus on every interactive element */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #c2410c;
+  outline-offset: 2px;
+}
+
+/* Soft fade-in so pages do not pop in abruptly */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+main { animation: fade-in 0.25s ease-out; }
+
+/* Loading placeholder shimmer */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  border-radius: 0.5rem;
+  background: linear-gradient(90deg, #f1e6d8 25%, #faf3ea 50%, #f1e6d8 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.2s infinite linear;
+}
+
+/* Scroll reveal: starts lower and invisible, rises in when scrolled into view */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gentle floating motion for hero artwork */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+/* Small "press" feel on buttons */
+.btn-press {
+  transition: transform 0.12s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.btn-press:hover {
+  transform: translateY(-1px);
+}
+.btn-press:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main, .skeleton, .float-slow { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .btn-press, .btn-press:hover, .btn-press:active { transition: none; transform: none; }
+  html { scroll-behavior: auto; }
+}

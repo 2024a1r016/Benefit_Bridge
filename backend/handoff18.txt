@@ -1,0 +1,114 @@
+﻿=== app/ai/embeddings.py ===
+"""Semantic embeddings with sentence-transformers (runs locally, free)."""
+from functools import lru_cache
+
+from app.core.config import settings
+
+
+@lru_cache(maxsize=1)
+def _model():
+    from sentence_transformers import SentenceTransformer
+
+    return SentenceTransformer(settings.embedding_model)
+
+
+def embed_text(text: str) -> list[float]:
+    vec = _model().encode(text, normalize_embeddings=True)
+    return [float(x) for x in vec]
+
+
+def scheme_text(scheme) -> str:
+    """The text we embed: name, description, benefits, eligibility, category."""
+    parts = [
+        scheme.name,
+        scheme.short_description,
+        scheme.detailed_benefits or "",
+        scheme.eligibility_text or "",
+        f"Category: {scheme.category}",
+    ]
+    return ". ".join(p for p in parts if p)
+
+=== app/services/retrieval.py ===
+"""Shared semantic retrieval used by both /search and /chat."""
+from sqlalchemy import func, or_, select
+from sqlalchemy.orm import Session
+
+from app.ai.embeddings import embed_text
+from app.models import Scheme
+
+
+def retrieve_schemes(
+    db: Session,
+    query: str,
+    category: str | None = None,
+    state: str | None = None,
+    limit: int = 5,
+) -> list[tuple[Scheme, float]]:
+    """Return (scheme, similarity) pairs, best match first.
+
+    similarity = 1 - cosine distance. It measures closeness of meaning,
+    not eligibility.
+    """
+    query_vec = embed_text(query)
+    distance = Scheme.embedding.cosine_distance(query_vec)
+
+    conditions = [Scheme.is_active.is_(True), Scheme.embedding.is_not(None)]
+    if category:
+        conditions.append(Scheme.category == category)
+    if state:
+        conditions.append(
+            or_(
+                func.cardinality(Scheme.applicable_states) == 0,
+                Scheme.applicable_states.contains([state]),
+            )
+        )
+
+    rows = db.execute(
+        select(Scheme, distance.label("distance"))
+        .where(*conditions)
+        .order_by(distance)
+        .limit(limit)
+    ).all()
+
+    return [(scheme, round(1 - float(dist), 4)) for scheme, dist in rows]
+
+=== app/api/v1/search.py ===
+from fastapi import APIRouter, Depends, Request
+from sqlalchemy.orm import Session
+
+from app.core.config import settings
+from app.core.rate_limit import RateLimiter, enforce
+from app.db.session import get_db
+from app.schemas.search import SearchHit, SearchRequest, SearchResponse
+from app.services.retrieval import retrieve_schemes
+
+router = APIRouter(prefix="/search", tags=["search"])
+
+NOTE = (
+    "Similarity measures how close a scheme's text is to your query in meaning. "
+    "It is not a probability of being eligible."
+)
+
+search_limiter = RateLimiter(settings.search_rate_limit_per_minute, 60)
+
+
+def _limit_search(request: Request) -> None:
+    ip = request.client.host if request.client else "unknown"
+    enforce(search_limiter, f"ip:{ip}")
+
+
+@router.post("", response_model=SearchResponse, dependencies=[Depends(_limit_search)])
+def semantic_search(data: SearchRequest, db: Session = Depends(get_db)) -> SearchResponse:
+    pairs = retrieve_schemes(
+        db, data.query, category=data.category, state=data.state, limit=data.limit
+    )
+    hits = [
+        SearchHit(
+            scheme=scheme,
+            similarity=similarity,
+            why=f"Closest in meaning to your query (category: {scheme.category}).",
+        )
+        for scheme, similarity in pairs
+    ]
+    return SearchResponse(query=data.query, hits=hits, note=NOTE)
+

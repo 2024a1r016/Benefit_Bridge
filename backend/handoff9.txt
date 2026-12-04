@@ -1,0 +1,94 @@
+﻿=== components/Nav.tsx ===
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { clearToken, getToken } from "@/lib/auth";
+
+export default function Nav() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [loggedIn, setLoggedIn] = useState(false);
+
+  // Re-check the token every time the page changes.
+  useEffect(() => {
+    setLoggedIn(Boolean(getToken()));
+  }, [pathname]);
+
+  function logout() {
+    clearToken();
+    setLoggedIn(false);
+    router.push("/login");
+  }
+
+  const link = "text-sm text-gray-700 hover:text-blue-700";
+
+  return (
+    <header className="border-b border-gray-200 bg-white">
+      <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+        <Link href="/" className="font-semibold text-blue-800">
+          Citizen Benefit Navigator
+        </Link>
+        <div className="flex items-center gap-4">
+          <Link href="/schemes" className={link}>
+            Schemes
+          </Link>
+          {loggedIn ? (
+            <>
+              <Link href="/dashboard" className={link}>
+                Dashboard
+              </Link>
+              <button onClick={logout} className={link}>
+                Log out
+              </button>
+            </>
+          ) : (
+            <>
+              <Link href="/login" className={link}>
+                Log in
+              </Link>
+              <Link
+                href="/register"
+                className="rounded bg-blue-700 px-3 py-1.5 text-sm font-medium text-white hover:bg-blue-800"
+              >
+                Register
+              </Link>
+            </>
+          )}
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+=== app/layout.tsx ===
+import type { Metadata } from "next";
+import "./globals.css";
+import Nav from "@/components/Nav";
+
+export const metadata: Metadata = {
+  title: "Citizen Benefit Navigator",
+  description:
+    "Discover Indian government schemes. Informational only, not an official eligibility decision.",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body className="min-h-screen bg-gray-50 text-gray-900">
+        <Nav />
+        <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+        <footer className="mx-auto max-w-5xl px-4 pb-8 text-xs text-gray-500">
+          Informational tool only. Not an official government eligibility
+          decision. Always confirm details on the official website.
+        </footer>
+      </body>
+    </html>
+  );
+}
+

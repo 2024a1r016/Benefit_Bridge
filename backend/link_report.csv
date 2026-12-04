@@ -1,0 +1,142 @@
+slug,kind,url,status,final_url,title,error
+ab-pmjay,apply_url,https://pmjay.gov.in,,,,"ConnectTimeout: HTTPSConnectionPool(host='pmjay.gov.in', port=443): Max retries exceeded with ur"
+ab-pmjay,info_url,https://pmjay.gov.in,,,,"ConnectTimeout: HTTPSConnectionPool(host='pmjay.gov.in', port=443): Max retries exceeded with ur"
+ab-pmjay,source,https://pmjay.gov.in,,,,"ConnectTimeout: HTTPSConnectionPool(host='pmjay.gov.in', port=443): Max retries exceeded with ur"
+ab-pmjay-sehat-jk,apply_url,https://pmjay.gov.in,,,,"ConnectTimeout: HTTPSConnectionPool(host='pmjay.gov.in', port=443): Max retries exceeded with ur"
+ab-pmjay-sehat-jk,info_url,https://pmjay.gov.in,,,,"ConnectTimeout: HTTPSConnectionPool(host='pmjay.gov.in', port=443): Max retries exceeded with ur"
+ab-pmjay-sehat-jk,source,https://pmjay.gov.in,,,,"ConnectTimeout: HTTPSConnectionPool(host='pmjay.gov.in', port=443): Max retries exceeded with ur"
+adip-scheme,info_url,https://disabilityaffairs.gov.in/,200,https://depwd.gov.in,दिव्यांगजन सशक्तिकरण विभाग | भारत,
+adip-scheme,source,https://disabilityaffairs.gov.in/,200,https://depwd.gov.in,दिव्यांगजन सशक्तिकरण विभाग | भारत,
+atal-pension-yojana,apply_url,https://www.jansuraksha.gov.in/Forms.aspx,,,,"SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed"
+atal-pension-yojana,info_url,https://www.jansuraksha.gov.in,,,,"SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed"
+atal-pension-yojana,source,https://www.jansuraksha.gov.in,,,,"SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed"
+credit-card-artisans-weavers-jk,info_url,https://www.myscheme.gov.in/schemes/cccsaw,200,https://www.myscheme.gov.in/schemes/cccsaw,,
+credit-card-artisans-weavers-jk,source,https://www.myscheme.gov.in/schemes/cccsaw,200,https://www.myscheme.gov.in/schemes/cccsaw,,
+ddu-gky,apply_url,https://ddugky.gov.in/,,,,"ConnectionError: HTTPSConnectionPool(host='ddugky.gov.in', port=443): Max retries exceeded with u"
+ddu-gky,info_url,https://kaushal.dord.gov.in/#/home,200,https://kaushal.dord.gov.in/#/home,Unified IT Platform for DDUGKY and RSETI,
+ddu-gky,source,https://ddugky.gov.in/,,,,"ConnectionError: HTTPSConnectionPool(host='ddugky.gov.in', port=443): Max retries exceeded with u"
+deendayal-antyodaya-yojana-nrlm,apply_url,https://aajeevika.gov.in,,,,"ConnectTimeout: HTTPSConnectionPool(host='aajeevika.gov.in', port=443): Max retries exceeded wit"
+deendayal-antyodaya-yojana-nrlm,info_url,https://aajeevika.gov.in,,,,"ConnectTimeout: HTTPSConnectionPool(host='aajeevika.gov.in', port=443): Max retries exceeded wit"
+deendayal-antyodaya-yojana-nrlm,source,https://aajeevika.gov.in,,,,"ConnectTimeout: HTTPSConnectionPool(host='aajeevika.gov.in', port=443): Max retries exceeded wit"
+e-shram,apply_url,https://eshram.gov.in/,200,https://eshram.gov.in/,Home | e-Shram,
+e-shram,info_url,https://eshram.gov.in/,200,https://eshram.gov.in/,Home | e-Shram,
+e-shram,source,https://eshram.gov.in/,200,https://eshram.gov.in/,Home | e-Shram,
+himayat-jk,apply_url,https://himayat.jk.gov.in,200,https://himayat.jk.gov.in/,Himayat Mission Management Unit Website Jammu and Kashmir,
+himayat-jk,info_url,https://himayat.jk.gov.in,200,https://himayat.jk.gov.in/,Himayat Mission Management Unit Website Jammu and Kashmir,
+himayat-jk,source,https://himayat.jk.gov.in,200,https://himayat.jk.gov.in/,Himayat Mission Management Unit Website Jammu and Kashmir,
+isss-disability-pension-jk,apply_url,https://socialwelfarekashmir.jk.gov.in,200,https://socialwelfarekashmir.jk.gov.in/,"Directorate of Social Welfare, Kashmir",
+isss-disability-pension-jk,info_url,https://www.myscheme.gov.in/schemes/isss-ppcp,200,https://www.myscheme.gov.in/schemes/isss-ppcp,,
+isss-disability-pension-jk,source,https://www.myscheme.gov.in/schemes/isss-ppcp,200,https://www.myscheme.gov.in/schemes/isss-ppcp,,
+isss-old-age-pension-jk,apply_url,https://socialwelfarekashmir.jk.gov.in,200,https://socialwelfarekashmir.jk.gov.in/,"Directorate of Social Welfare, Kashmir",
+isss-old-age-pension-jk,info_url,https://www.myscheme.gov.in/schemes/isss-oap,200,https://www.myscheme.gov.in/schemes/isss-oap,,
+isss-old-age-pension-jk,source,https://www.myscheme.gov.in/schemes/isss-oap,200,https://www.myscheme.gov.in/schemes/isss-oap,,
+isss-women-in-distress-jk,apply_url,https://socialwelfarekashmir.jk.gov.in,200,https://socialwelfarekashmir.jk.gov.in/,"Directorate of Social Welfare, Kashmir",
+isss-women-in-distress-jk,info_url,https://www.myscheme.gov.in/schemes/isss-wid,200,https://www.myscheme.gov.in/schemes/isss-wid,,
+isss-women-in-distress-jk,source,https://www.myscheme.gov.in/schemes/isss-wid,200,https://www.myscheme.gov.in/schemes/isss-wid,,
+janani-suraksha-yojana,info_url,https://nhm.gov.in/,,,,"ReadTimeout: HTTPSConnectionPool(host='nhm.gov.in', port=443): Read timed out. (read timeout="
+janani-suraksha-yojana,source,https://nhm.gov.in/,,,,"ReadTimeout: HTTPSConnectionPool(host='nhm.gov.in', port=443): Read timed out. (read timeout="
+kisan-credit-card,info_url,https://agriculture.gov.in/,,,,"ConnectionError: HTTPSConnectionPool(host='agriculture.gov.in', port=443): Max retries exceeded w"
+kisan-credit-card,source,https://agriculture.gov.in/,,,,"ConnectionError: HTTPSConnectionPool(host='agriculture.gov.in', port=443): Max retries exceeded w"
+ladli-beti-jk,apply_url,https://www.jansugam.jk.gov.in,,,,"ConnectionError: HTTPSConnectionPool(host='www.jansugam.jk.gov.in', port=443): Max retries exceed"
+ladli-beti-jk,info_url,https://www.myscheme.gov.in/schemes/lbs,200,https://www.myscheme.gov.in/schemes/lbs,,
+ladli-beti-jk,source,https://www.myscheme.gov.in/schemes/lbs,200,https://www.myscheme.gov.in/schemes/lbs,,
+marriage-assistance-poor-girls-jk,info_url,https://www.myscheme.gov.in/schemes/smaspg,200,https://www.myscheme.gov.in/schemes/smaspg,,
+marriage-assistance-poor-girls-jk,source,https://www.myscheme.gov.in/schemes/smaspg,200,https://www.myscheme.gov.in/schemes/smaspg,,
+mgnrega,info_url,https://nrega.dord.gov.in/,200,https://nrega.dord.gov.in/Nregahome/MGNREGA_new/Nrega_home.aspx,Home | MAHATMA GANDHI NATIONAL RURAL EMPLOYMENT GUARANTEE SCHEME,
+mgnrega,source,https://nrega.dord.gov.in/,200,https://nrega.dord.gov.in/Nregahome/MGNREGA_new/Nrega_home.aspx,Home | MAHATMA GANDHI NATIONAL RURAL EMPLOYMENT GUARANTEE SCHEME,
+mumkin-mission-youth-jk,apply_url,https://www.jk.gov.in/jkeservices,,,,"ConnectTimeout: HTTPSConnectionPool(host='www.jk.gov.in', port=443): Max retries exceeded with u"
+mumkin-mission-youth-jk,info_url,https://dipr.jk.gov.in/Prnv?n=11309,200,https://dipr.jk.gov.in/Prnv?n=11309,J&amp;K-DIPR,
+mumkin-mission-youth-jk,source,https://dipr.jk.gov.in/Prnv?n=11309,200,https://dipr.jk.gov.in/Prnv?n=11309,J&amp;K-DIPR,
+national-apprenticeship-promotion-scheme,apply_url,https://www.apprenticeshipindia.gov.in,200,https://www.apprenticeshipindia.gov.in/,Apprenticeship Training Portal | Govt. of India,
+national-apprenticeship-promotion-scheme,info_url,https://www.apprenticeshipindia.gov.in,200,https://www.apprenticeshipindia.gov.in/,Apprenticeship Training Portal | Govt. of India,
+national-apprenticeship-promotion-scheme,source,https://www.apprenticeshipindia.gov.in,200,https://www.apprenticeshipindia.gov.in/,Apprenticeship Training Portal | Govt. of India,
+national-career-service,apply_url,https://www.ncs.gov.in/,200,https://ncs.gov.in,NcsNewWebsite,
+national-career-service,info_url,https://www.ncs.gov.in/,200,https://ncs.gov.in,NcsNewWebsite,
+national-career-service,source,https://www.ncs.gov.in/,200,https://ncs.gov.in,NcsNewWebsite,
+national-pension-system,info_url,https://www.npstrust.org.in/,200,https://npstrust.org.in/,Home | NATIONAL PENSION SYSTEM TRUST,
+national-pension-system,source,https://www.npstrust.org.in/,200,https://npstrust.org.in/,Home | NATIONAL PENSION SYSTEM TRUST,
+national-scholarship-portal,apply_url,https://scholarships.gov.in/otrapplication/#/login-page,200,https://scholarships.gov.in/otrapplication/#/login-page,NSP : National Scholarship Portal,
+national-scholarship-portal,info_url,https://scholarships.gov.in/scholarshipEligibility/,200,https://scholarships.gov.in/scholarshipEligibility/,Scholarship Eligibility Check,
+national-scholarship-portal,source,https://scholarships.gov.in,200,https://scholarships.gov.in/,NSP : National Scholarship Portal,
+nsap-ignoaps,apply_url,https://nsap.dord.gov.in/,200,https://nsap.dord.gov.in/,,
+nsap-ignoaps,info_url,https://nsap.dord.gov.in/,200,https://nsap.dord.gov.in/,,
+nsap-ignoaps,source,https://nsap.nic.in,,,,"ConnectionError: HTTPSConnectionPool(host='nsap.nic.in', port=443): Max retries exceeded with url"
+pm-fasal-bima-yojana,apply_url,https://pmfby.gov.in,200,https://pmfby.gov.in/,Pradhan Mantri Fasal Bima Yojana - Crop Insurance | PMFBY - Crop Insurance,
+pm-fasal-bima-yojana,info_url,https://pmfby.gov.in,200,https://pmfby.gov.in/,Pradhan Mantri Fasal Bima Yojana - Crop Insurance | PMFBY - Crop Insurance,
+pm-fasal-bima-yojana,source,https://pmfby.gov.in,200,https://pmfby.gov.in/,Pradhan Mantri Fasal Bima Yojana - Crop Insurance | PMFBY - Crop Insurance,
+pm-garib-kalyan-anna-yojana,info_url,https://dfpd.gov.in/,200,https://dfpd.gov.in/,"Official Website of Department of Food and Public Distribution, Ministry of Consumer Affai",
+pm-garib-kalyan-anna-yojana,source,https://dfpd.gov.in/,200,https://dfpd.gov.in/,"Official Website of Department of Food and Public Distribution, Ministry of Consumer Affai",
+pm-jan-dhan-yojana,apply_url,https://pmjdy.gov.in,200,https://pmjdy.gov.in/,Pradhan Mantri Jan-Dhan Yojana | Department of Financial Services | Ministry of Finance,
+pm-jan-dhan-yojana,info_url,https://pmjdy.gov.in,200,https://pmjdy.gov.in/,Pradhan Mantri Jan-Dhan Yojana | Department of Financial Services | Ministry of Finance,
+pm-jan-dhan-yojana,source,https://pmjdy.gov.in,200,https://pmjdy.gov.in/,Pradhan Mantri Jan-Dhan Yojana | Department of Financial Services | Ministry of Finance,
+pm-jeevan-jyoti-bima-yojana,apply_url,https://www.jansuraksha.gov.in/Forms.aspx,,,,"SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed"
+pm-jeevan-jyoti-bima-yojana,info_url,https://jansuraksha.gov.in,,,,"SSLError: HTTPSConnectionPool(host='jansuraksha.gov.in', port=443): Max retries exceeded w"
+pm-jeevan-jyoti-bima-yojana,source,https://jansuraksha.gov.in,,,,"SSLError: HTTPSConnectionPool(host='jansuraksha.gov.in', port=443): Max retries exceeded w"
+pm-kisan,apply_url,https://pmkisan.gov.in,,,,"SSLError: HTTPSConnectionPool(host='pmkisan.gov.in', port=443): Max retries exceeded with "
+pm-kisan,info_url,https://pmkisan.gov.in,,,,"SSLError: HTTPSConnectionPool(host='pmkisan.gov.in', port=443): Max retries exceeded with "
+pm-kisan,source,https://pmkisan.gov.in,,,,"SSLError: HTTPSConnectionPool(host='pmkisan.gov.in', port=443): Max retries exceeded with "
+pm-kisan-maandhan,apply_url,https://pmkmy.gov.in/,,,,"SSLError: HTTPSConnectionPool(host='pmkmy.gov.in', port=443): Max retries exceeded with ur"
+pm-kisan-maandhan,info_url,https://pmkmy.gov.in/scheme/pmkmy,,,,"SSLError: HTTPSConnectionPool(host='pmkmy.gov.in', port=443): Max retries exceeded with ur"
+pm-kisan-maandhan,source,https://maandhan.in/,200,https://maandhan.in/,Maandhan,
+pm-kusum,apply_url,https://pmkusum.mnre.gov.in,200,https://pmkusum.mnre.gov.in/,National Portal for PM-KUSUM,
+pm-kusum,info_url,https://pmkusum.mnre.gov.in,200,https://pmkusum.mnre.gov.in/,National Portal for PM-KUSUM,
+pm-kusum,source,https://pmkusum.mnre.gov.in,200,https://pmkusum.mnre.gov.in/,National Portal for PM-KUSUM,
+pm-matru-vandana-yojana,apply_url,https://pmmvy.wcd.gov.in/,200,https://pmmvy.wcd.gov.in/,Pradhan Mantri Matru Vandana Yojana - Home,
+pm-matru-vandana-yojana,info_url,https://pmmvy.wcd.gov.in/,200,https://pmmvy.wcd.gov.in/,Pradhan Mantri Matru Vandana Yojana - Home,
+pm-matru-vandana-yojana,source,https://pmmvy.wcd.gov.in/,200,https://pmmvy.wcd.gov.in/,Pradhan Mantri Matru Vandana Yojana - Home,
+pm-mudra-yojana,apply_url,https://www.mudra.org.in,,,,"SSLError: HTTPSConnectionPool(host='www.mudra.org.in', port=443): Max retries exceeded wit"
+pm-mudra-yojana,info_url,https://www.mudra.org.in,,,,"SSLError: HTTPSConnectionPool(host='www.mudra.org.in', port=443): Max retries exceeded wit"
+pm-mudra-yojana,source,https://www.mudra.org.in,,,,"SSLError: HTTPSConnectionPool(host='www.mudra.org.in', port=443): Max retries exceeded wit"
+pm-poshan,info_url,https://pmposhan.education.gov.in/,,,,"SSLError: HTTPSConnectionPool(host='pmposhan.education.gov.in', port=443): Max retries exc"
+pm-poshan,source,https://pmposhan.education.gov.in/,,,,"SSLError: HTTPSConnectionPool(host='pmposhan.education.gov.in', port=443): Max retries exc"
+pm-shram-yogi-maandhan,apply_url,https://maandhan.in/showlink.php?lang=1&level=1&ls_id=111&lid=92&page=58,200,https://maandhan.in/showlink.php?lang=1&level=1&ls_id=111&lid=92&page=58,Maandhan,
+pm-shram-yogi-maandhan,info_url,https://maandhan.in/show_content.php?lang=1&level=1&ls_id=28&lid=28&page=6,200,https://maandhan.in/show_content.php?lang=1&level=1&ls_id=28&lid=28&page=6,Maandhan,
+pm-shram-yogi-maandhan,source,https://maandhan.in/,200,https://maandhan.in/,Maandhan,
+pm-suraksha-bima-yojana,apply_url,https://www.jansuraksha.gov.in/Forms.aspx,,,,"SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed"
+pm-suraksha-bima-yojana,info_url,https://www.jansuraksha.gov.in,,,,"SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed"
+pm-suraksha-bima-yojana,source,https://www.jansuraksha.gov.in,,,,"SSLError: HTTPSConnectionPool(host='www.jansuraksha.gov.in', port=443): Max retries exceed"
+pm-surya-ghar-muft-bijli-yojana,apply_url,https://pmsuryaghar.gov.in,200,https://pmsuryaghar.gov.in/,National Portal for Rooftop Solar - Ministry of New and Renewable Energy,
+pm-surya-ghar-muft-bijli-yojana,info_url,https://pmsuryaghar.gov.in,200,https://pmsuryaghar.gov.in/,National Portal for Rooftop Solar - Ministry of New and Renewable Energy,
+pm-surya-ghar-muft-bijli-yojana,source,https://pmsuryaghar.gov.in,200,https://pmsuryaghar.gov.in/,National Portal for Rooftop Solar - Ministry of New and Renewable Energy,
+pm-svanidhi,apply_url,https://pmsvanidhi.mohua.gov.in,200,https://pmsvanidhi.mohua.gov.in/,PM SVANidhi,
+pm-svanidhi,info_url,https://pmsvanidhi.mohua.gov.in,200,https://pmsvanidhi.mohua.gov.in/,PM SVANidhi,
+pm-svanidhi,source,https://pmsvanidhi.mohua.gov.in,200,https://pmsvanidhi.mohua.gov.in/,PM SVANidhi,
+pm-ujjwala-yojana,apply_url,https://www.pmuy.gov.in,,,,"ConnectTimeout: HTTPSConnectionPool(host='www.pmuy.gov.in', port=443): Max retries exceeded with"
+pm-ujjwala-yojana,info_url,https://www.pmuy.gov.in,,,,"ConnectTimeout: HTTPSConnectionPool(host='www.pmuy.gov.in', port=443): Max retries exceeded with"
+pm-ujjwala-yojana,source,https://www.pmuy.gov.in,,,,"ConnectTimeout: HTTPSConnectionPool(host='www.pmuy.gov.in', port=443): Max retries exceeded with"
+pm-vishwakarma,apply_url,https://pmvishwakarma.gov.in,200,https://pmvishwakarma.gov.in/,PM Vishwakarma,
+pm-vishwakarma,info_url,https://pmvishwakarma.gov.in,200,https://pmvishwakarma.gov.in/,PM Vishwakarma,
+pm-vishwakarma,source,https://pmvishwakarma.gov.in,200,https://pmvishwakarma.gov.in/,PM Vishwakarma,
+pm-yasasvi-scholarship,apply_url,https://scholarships.gov.in/otrapplication/#/login-page,200,https://scholarships.gov.in/otrapplication/#/login-page,NSP : National Scholarship Portal,
+pm-yasasvi-scholarship,info_url,https://scholarships.gov.in/scholarshipEligibility/,200,https://scholarships.gov.in/scholarshipEligibility/,Scholarship Eligibility Check,
+pm-yasasvi-scholarship,source,https://scholarships.gov.in/,200,https://scholarships.gov.in/,NSP : National Scholarship Portal,
+pmay-gramin,apply_url,https://pmayg.nic.in,,,,"ConnectionError: HTTPSConnectionPool(host='pmayg.nic.in', port=443): Max retries exceeded with ur"
+pmay-gramin,info_url,https://pmayg.nic.in,,,,"ConnectionError: HTTPSConnectionPool(host='pmayg.nic.in', port=443): Max retries exceeded with ur"
+pmay-gramin,source,https://pmayg.nic.in,,,,"ConnectionError: HTTPSConnectionPool(host='pmayg.nic.in', port=443): Max retries exceeded with ur"
+pmay-urban,apply_url,https://pmay-urban.gov.in/,200,https://pmay-urban.gov.in/,PMAY (U),
+pmay-urban,info_url,https://pmay-urban.gov.in/,200,https://pmay-urban.gov.in/,PMAY (U),
+pmay-urban,source,https://pmay-urban.gov.in/,200,https://pmay-urban.gov.in/,PMAY (U),
+pmkvy,apply_url,https://www.pmkvyofficial.org,,,,"ConnectionError: HTTPSConnectionPool(host='www.pmkvyofficial.org', port=443): Max retries exceede"
+pmkvy,info_url,https://www.pmkvyofficial.org,,,,"ConnectionError: HTTPSConnectionPool(host='www.pmkvyofficial.org', port=443): Max retries exceede"
+pmkvy,source,https://www.pmkvyofficial.org,,,,"ConnectionError: HTTPSConnectionPool(host='www.pmkvyofficial.org', port=443): Max retries exceede"
+pmsss-jk-ladakh,apply_url,https://www.aicte-jk-scholarship-gov.in,200,https://www.aicte-jk-scholarship-gov.in/,Page Title,
+pmsss-jk-ladakh,info_url,https://www.myscheme.gov.in/schemes/pmsss,200,https://www.myscheme.gov.in/schemes/pmsss,,
+pmsss-jk-ladakh,source,https://www.myscheme.gov.in/schemes/pmsss,200,https://www.myscheme.gov.in/schemes/pmsss,,
+post-matric-scholarship-sc,apply_url,https://scholarships.gov.in/otrapplication/#/login-page,200,https://scholarships.gov.in/otrapplication/#/login-page,NSP : National Scholarship Portal,
+post-matric-scholarship-sc,info_url,https://scholarships.gov.in/scholarshipEligibility/,200,https://scholarships.gov.in/scholarshipEligibility/,Scholarship Eligibility Check,
+post-matric-scholarship-sc,source,https://scholarships.gov.in,200,https://scholarships.gov.in/,NSP : National Scholarship Portal,
+stand-up-india,apply_url,https://www.standupmitra.in,200,https://www.standupmitra.in/,StandupIndia,
+stand-up-india,info_url,https://www.standupmitra.in,200,https://www.standupmitra.in/,StandupIndia,
+stand-up-india,source,https://www.standupmitra.in,200,https://www.standupmitra.in/,StandupIndia,
+sukanya-samriddhi-yojana,apply_url,https://www.indiapost.gov.in,200,https://www.indiapost.gov.in/,India Post,
+sukanya-samriddhi-yojana,info_url,https://www.indiapost.gov.in,200,https://www.indiapost.gov.in/,India Post,
+sukanya-samriddhi-yojana,source,https://www.indiapost.gov.in,200,https://www.indiapost.gov.in/,India Post,
+tejaswini-mission-youth-jk,apply_url,https://www.jk.gov.in/jkeservices,,,,"ConnectTimeout: HTTPSConnectionPool(host='www.jk.gov.in', port=443): Max retries exceeded with u"
+tejaswini-mission-youth-jk,info_url,https://www.myscheme.gov.in/schemes/ttr,200,https://www.myscheme.gov.in/schemes/ttr,,
+tejaswini-mission-youth-jk,source,https://www.myscheme.gov.in/schemes/ttr,200,https://www.myscheme.gov.in/schemes/ttr,,
+udid-swavlamban-card,apply_url,https://www.swavlambancard.gov.in/,200,https://swavlambancard.gov.in/,UDID,
+udid-swavlamban-card,info_url,https://www.swavlambancard.gov.in/,200,https://swavlambancard.gov.in/,UDID,
+udid-swavlamban-card,source,https://www.swavlambancard.gov.in/,200,https://swavlambancard.gov.in/,UDID,
+umeed-jkrlm,apply_url,https://www.umeedjk.in,,,,"ConnectionError: HTTPSConnectionPool(host='www.umeedjk.in', port=443): Max retries exceeded with "
+umeed-jkrlm,info_url,https://www.umeedjk.in,,,,"ConnectionError: HTTPSConnectionPool(host='www.umeedjk.in', port=443): Max retries exceeded with "
+umeed-jkrlm,source,https://www.umeedjk.in,,,,"ConnectionError: HTTPSConnectionPool(host='www.umeedjk.in', port=443): Max retries exceeded with "

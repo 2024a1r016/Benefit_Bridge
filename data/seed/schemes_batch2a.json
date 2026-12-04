@@ -1,0 +1,153 @@
+﻿[
+  {
+    "slug": "pm-jan-dhan-yojana",
+    "name": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+    "short_description": "Basic bank account for every household, with a debit card and accident insurance cover.",
+    "detailed_benefits": "A zero-balance basic savings account, a RuPay debit card and accident insurance cover on the card. Overdraft and other facilities may be available subject to bank conditions.",
+    "category": "financial",
+    "department": "Department of Financial Services, Ministry of Finance",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Open to Indian citizens who do not already have a bank account. Check the official site for current conditions.",
+    "application_procedure": "Visit any bank branch or Business Correspondent with your documents and fill in the PMJDY account form.",
+    "application_url": "https://pmjdy.gov.in",
+    "info_url": "https://pmjdy.gov.in",
+    "data_source": "Compiled from the official portal (pmjdy.gov.in); not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar or another officially valid identity document", "description": "For identity and KYC", "is_mandatory": true},
+      {"name": "Passport-size photograph", "description": "As required by the bank", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "PMJDY official portal", "url": "https://pmjdy.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pm-jeevan-jyoti-bima-yojana",
+    "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+    "short_description": "Low-cost renewable life insurance cover offered through your bank.",
+    "detailed_benefits": "Life insurance cover paid to the nominee on the death of the insured, for a small annual premium auto-debited from the bank account. Premium and cover amounts are set by the government.",
+    "category": "financial",
+    "department": "Department of Financial Services, Ministry of Finance",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Bank account holders within the age band set by the scheme who consent to auto-debit of the premium. Check the official site for the current age limit.",
+    "application_procedure": "Enrol through your bank branch, net banking or the bank's app, and keep enough balance in the account for the yearly premium.",
+    "application_url": "https://jansuraksha.gov.in",
+    "info_url": "https://jansuraksha.gov.in",
+    "data_source": "Compiled from the official Jan Suraksha portal (jansuraksha.gov.in); not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Bank account details", "description": "Account from which the premium is debited", "is_mandatory": true},
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Nominee details", "description": "Person who receives the benefit", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "Jan Suraksha official portal", "url": "https://jansuraksha.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pm-ujjwala-yojana",
+    "name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+    "short_description": "Support for a new LPG cooking gas connection for women from poor households.",
+    "detailed_benefits": "Support towards a new LPG connection for eligible households. What is covered, such as the connection fee or a first refill, is set by the Ministry of Petroleum and Natural Gas, so check the current offer.",
+    "category": "women_child",
+    "department": "Ministry of Petroleum and Natural Gas",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Adult women from eligible poor households who do not already have an LPG connection. Check the official site for the categories covered.",
+    "application_procedure": "Apply at a nearby LPG distributor, or online on the PMUY portal, with the KYC form.",
+    "application_url": "https://www.pmuy.gov.in",
+    "info_url": "https://www.pmuy.gov.in",
+    "data_source": "Compiled from the official portal (pmuy.gov.in); not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity and KYC", "is_mandatory": true},
+      {"name": "Ration card or household proof", "description": "To show the household category", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For subsidy transfer", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "PMUY official portal", "url": "https://www.pmuy.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "stand-up-india",
+    "name": "Stand-Up India",
+    "short_description": "Bank loans for first-time entrepreneurs from SC/ST communities and women to set up a new enterprise.",
+    "detailed_benefits": "Bank loans between Rs 10 lakh and Rs 1 crore per borrower for setting up a new enterprise in manufacturing, services, trading or allied activities.",
+    "category": "entrepreneurship",
+    "department": "Department of Financial Services, Ministry of Finance",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "SC/ST and/or women entrepreneurs above 18 years, for a new enterprise. The loan comes from a scheduled commercial bank branch. Check the official site for current conditions.",
+    "application_procedure": "Apply through the Stand-Up Mitra portal or directly at a bank branch.",
+    "application_url": "https://www.standupmitra.in",
+    "info_url": "https://www.standupmitra.in",
+    "data_source": "Compiled from the official portal (standupmitra.in); not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Identity and address proof", "description": "As required by the bank", "is_mandatory": true},
+      {"name": "Caste certificate", "description": "For SC/ST applicants", "is_mandatory": false},
+      {"name": "Project report or business plan", "description": "Describes the proposed enterprise", "is_mandatory": true},
+      {"name": "Bank statements", "description": "As asked by the lending bank", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "Stand-Up Mitra portal", "url": "https://www.standupmitra.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pm-svanidhi",
+    "name": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+    "short_description": "Working-capital loans for street vendors, with an incentive for repaying on time.",
+    "detailed_benefits": "A collateral-free working-capital loan for street vendors, with an interest subsidy and a digital-payment incentive. Loan amounts and tiers are set by the Ministry of Housing and Urban Affairs.",
+    "category": "entrepreneurship",
+    "department": "Ministry of Housing and Urban Affairs",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Street vendors in urban areas who hold a vending certificate or were identified in the vendor survey. Check the official site for the current categories.",
+    "application_procedure": "Apply on the PM SVANidhi portal, or through a bank, microfinance institution or Common Service Centre.",
+    "application_url": "https://pmsvanidhi.mohua.gov.in",
+    "info_url": "https://pmsvanidhi.mohua.gov.in",
+    "data_source": "Compiled from the official portal (pmsvanidhi.mohua.gov.in); not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Certificate of vending or letter of recommendation", "description": "From the urban local body", "is_mandatory": true},
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For loan disbursal", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "PM SVANidhi official portal", "url": "https://pmsvanidhi.mohua.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pm-vishwakarma",
+    "name": "PM Vishwakarma",
+    "short_description": "Recognition, skill training, toolkit support and credit for traditional artisans and craftspeople.",
+    "detailed_benefits": "Recognition as a Vishwakarma, skill training with a stipend, a toolkit incentive and collateral-free credit at concessional interest for covered trades. Amounts and trades are set by the scheme guidelines.",
+    "category": "entrepreneurship",
+    "department": "Ministry of Micro, Small and Medium Enterprises",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Artisans and craftspeople who work with their hands in one of the listed traditional trades and are not in government service. Check the official site for the trade list and age limit.",
+    "application_procedure": "Register on the PM Vishwakarma portal through a Common Service Centre, complete biometric eKYC, and get verified by the Gram Panchayat or urban local body.",
+    "application_url": "https://pmvishwakarma.gov.in",
+    "info_url": "https://pmvishwakarma.gov.in",
+    "data_source": "Compiled from the official portal (pmvishwakarma.gov.in); not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity and eKYC", "is_mandatory": true},
+      {"name": "Mobile number linked to Aadhaar", "description": "For OTP verification", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For benefit transfer", "is_mandatory": true},
+      {"name": "Proof of trade", "description": "Shows you work in a listed trade", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "PM Vishwakarma official portal", "url": "https://pmvishwakarma.gov.in", "source_type": "portal"}
+    ]
+  }
+]

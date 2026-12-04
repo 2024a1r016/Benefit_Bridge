@@ -1,0 +1,156 @@
+﻿[
+  {
+    "slug": "national-apprenticeship-promotion-scheme",
+    "name": "National Apprenticeship Promotion Scheme (NAPS)",
+    "short_description": "On-the-job apprenticeship training with a stipend, with part-support to the employer.",
+    "detailed_benefits": "Paid apprenticeship with an employer, with a stipend for the apprentice. The central government supports part of the stipend cost for the employer. Stipend rates follow the Apprentices Act and the scheme guidelines.",
+    "category": "employment",
+    "department": "Ministry of Skill Development and Entrepreneurship",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Young people who meet the age and education requirements of the trade or course. Check the portal for the requirements of each apprenticeship.",
+    "application_procedure": "Register on the Apprenticeship India portal, build a profile and apply to the establishments that list apprenticeship openings.",
+    "application_url": "https://www.apprenticeshipindia.gov.in",
+    "info_url": "https://www.apprenticeshipindia.gov.in",
+    "data_source": "Compiled from the official portal (apprenticeshipindia.gov.in); not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Educational certificates", "description": "As required by the trade", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For stipend payment", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "Apprenticeship India portal", "url": "https://www.apprenticeshipindia.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pm-fasal-bima-yojana",
+    "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "short_description": "Crop insurance for farmers against losses from natural calamities, pests and diseases.",
+    "detailed_benefits": "An insurance payout for crop loss from the covered risks, at a low farmer premium share with the rest paid by the government.",
+    "category": "agriculture",
+    "department": "Ministry of Agriculture and Farmers Welfare",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Farmers growing notified crops in notified areas, including sharecroppers and tenant farmers. Enrolment cut-off dates apply every season.",
+    "application_procedure": "Enrol through your bank, a Common Service Centre, an insurance company or the PMFBY portal before the season's cut-off date.",
+    "application_url": "https://pmfby.gov.in",
+    "info_url": "https://pmfby.gov.in",
+    "data_source": "Compiled from the official portal (pmfby.gov.in); not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Land records or tenancy proof", "description": "Shows the insured land", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For premium and claim payments", "is_mandatory": true},
+      {"name": "Sowing declaration", "description": "Crop and area sown", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "PMFBY official portal", "url": "https://pmfby.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "deendayal-antyodaya-yojana-nrlm",
+    "name": "Deendayal Antyodaya Yojana - National Rural Livelihoods Mission (DAY-NRLM)",
+    "short_description": "Self-help group based livelihood support for poor rural households, especially women.",
+    "detailed_benefits": "Support to form self-help groups, with training, bank credit linkage and help with livelihoods. The mission runs in each state through its own rural livelihoods mission. In Jammu and Kashmir it is called UMEED.",
+    "category": "employment",
+    "department": "Ministry of Rural Development",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Poor rural households, usually through women's self-help groups. Local identification criteria apply.",
+    "application_procedure": "Contact the Block office or the state rural livelihoods mission, or join an existing self-help group in your village.",
+    "application_url": "https://aajeevika.gov.in",
+    "info_url": "https://aajeevika.gov.in",
+    "data_source": "Compiled from the official portal (aajeevika.gov.in); not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For group and loan accounts", "is_mandatory": true},
+      {"name": "Residence proof", "description": "Shows you live in the village", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "DAY-NRLM official portal", "url": "https://aajeevika.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pm-surya-ghar-muft-bijli-yojana",
+    "name": "PM Surya Ghar: Muft Bijli Yojana",
+    "short_description": "Subsidy for installing rooftop solar panels on homes to cut electricity bills.",
+    "detailed_benefits": "Central financial assistance for rooftop solar on residential houses, plus easier bank loans. The subsidy depends on the installed capacity and is set by the Ministry of New and Renewable Energy.",
+    "category": "housing",
+    "department": "Ministry of New and Renewable Energy",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Households that own a house with a roof suitable for solar panels and have a valid electricity connection. Check the portal for current conditions.",
+    "application_procedure": "Register on the national rooftop solar portal, apply through your electricity distribution company and choose an approved vendor.",
+    "application_url": "https://pmsuryaghar.gov.in",
+    "info_url": "https://pmsuryaghar.gov.in",
+    "data_source": "Compiled from the official portal (pmsuryaghar.gov.in); not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Electricity bill", "description": "Shows a valid connection", "is_mandatory": true},
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For subsidy transfer", "is_mandatory": true},
+      {"name": "Proof of house ownership", "description": "Shows you own the roof", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "PM Surya Ghar official portal", "url": "https://pmsuryaghar.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pm-kusum",
+    "name": "PM-KUSUM (solar pumps and solar power for farmers)",
+    "short_description": "Support for farmers to install solar pumps or set up solar power on their land.",
+    "detailed_benefits": "Subsidy-backed solar pumps and solar plants for farmers under different components of the scheme. The share paid by the government and by the farmer varies by component and state.",
+    "category": "agriculture",
+    "department": "Ministry of New and Renewable Energy",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Farmers and farmer groups with suitable land. Components and state rules differ, so check with your state nodal agency.",
+    "application_procedure": "Apply through your state nodal agency or the state's PM-KUSUM portal. In Jammu and Kashmir the agency is JAKEDA.",
+    "application_url": "https://pmkusum.mnre.gov.in",
+    "info_url": "https://pmkusum.mnre.gov.in",
+    "data_source": "Compiled from the official portal (pmkusum.mnre.gov.in); not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Land records", "description": "Proof of the land to be used", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For subsidy transfer", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "PM-KUSUM official portal", "url": "https://pmkusum.mnre.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "post-matric-scholarship-sc",
+    "name": "Post Matric Scholarship for Scheduled Caste Students",
+    "short_description": "Financial help for Scheduled Caste students studying after Class 10.",
+    "detailed_benefits": "Support towards fees and maintenance for eligible students, paid through direct benefit transfer. Rates and income limits are set by the Ministry of Social Justice and Empowerment and revised from time to time.",
+    "category": "education",
+    "department": "Ministry of Social Justice and Empowerment",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Scheduled Caste students admitted to recognised post-matric courses, within the family income limit. Check the National Scholarship Portal for the current limit and course list.",
+    "application_procedure": "Register and apply online on the National Scholarship Portal within the announced window. The institution and the state nodal officers verify the application.",
+    "application_url": "https://scholarships.gov.in",
+    "info_url": "https://scholarships.gov.in",
+    "data_source": "Compiled from the National Scholarship Portal (scholarships.gov.in); not yet verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Caste certificate", "description": "Proof of Scheduled Caste status", "is_mandatory": true},
+      {"name": "Income certificate", "description": "Shows family income", "is_mandatory": true},
+      {"name": "Previous marksheet", "description": "From the last qualifying exam", "is_mandatory": true},
+      {"name": "Admission proof", "description": "Fee receipt or admission letter", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For direct benefit transfer", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "National Scholarship Portal", "url": "https://scholarships.gov.in", "source_type": "portal"}
+    ]
+  }
+]

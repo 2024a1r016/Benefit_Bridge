@@ -1,0 +1,72 @@
+﻿=== globals.css ===
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+=== app/page.tsx (landing) ===
+import Link from "next/link";
+
+export default function Home() {
+  return (
+    <div className="space-y-8">
+      <section className="space-y-4">
+        <h1 className="text-3xl font-bold">
+          Find government schemes that may fit you
+        </h1>
+        <p className="max-w-2xl text-gray-700">
+          Create a voluntary profile, search schemes in plain language, see a
+          transparent explanation of why a scheme may or may not fit, and ask
+          questions in a chat that answers only from our scheme records.
+        </p>
+        <div className="flex gap-3">
+          <Link
+            href="/register"
+            className="rounded bg-blue-700 px-4 py-2 font-medium text-white hover:bg-blue-800"
+          >
+            Get started
+          </Link>
+          <Link
+            href="/login"
+            className="rounded border border-gray-300 bg-white px-4 py-2 font-medium text-gray-800 hover:bg-gray-100"
+          >
+            I already have an account
+          </Link>
+        </div>
+      </section>
+
+      <section className="rounded border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+        <p>
+          <strong>Please note:</strong> this app is informational only. It does
+          not make official eligibility decisions and it never applies to
+          anything on your behalf. Our database currently holds 10 central
+          schemes that have not yet been verified against official sources, so
+          always confirm details on the official website.
+        </p>
+      </section>
+    </div>
+  );
+}
+

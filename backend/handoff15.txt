@@ -1,0 +1,164 @@
+﻿=== data\seed\schemes_batch1.json (first 90 lines) ===
+[
+  {
+    "slug": "pm-kisan",
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "short_description": "Income support for eligible farmer families, paid in instalments directly to bank accounts.",
+    "detailed_benefits": "Direct financial assistance of Rs 6,000 per year to eligible farmer families, transferred in three instalments.",
+    "category": "agriculture",
+    "department": "Ministry of Agriculture and Farmers Welfare",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Intended for farmer families holding cultivable land. Some categories are excluded. Check the official guidelines.",
+    "application_procedure": "Register through the PM-KISAN portal or a Common Service Centre, then complete eKYC.",
+    "application_url": "https://pmkisan.gov.in",
+    "info_url": "https://pmkisan.gov.in",
+    "data_source": "Official portal (pmkisan.gov.in); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [
+      {"field": "occupation_status", "operator": "in", "value": ["farmer"], "description": "Applicant belongs to a farmer family with cultivable land (land ownership must be confirmed)", "is_mandatory": true}
+    ],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity and eKYC", "is_mandatory": true},
+      {"name": "Bank account details", "description": "Account where benefits are transferred", "is_mandatory": true},
+      {"name": "Land records", "description": "Proof of cultivable land holding", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "PM-KISAN official portal", "url": "https://pmkisan.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "ab-pmjay",
+    "name": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)",
+    "short_description": "Cashless hospital cover for eligible families at empanelled hospitals.",
+    "detailed_benefits": "Health cover of up to Rs 5 lakh per family per year for hospitalisation at empanelled public and private hospitals.",
+    "category": "healthcare",
+    "department": "National Health Authority",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Eligibility is based on deprivation and occupational criteria and on state-specific lists. Senior citizens aged 70 and above may also qualify under a separate extension. Check the official site.",
+    "application_procedure": "Check eligibility on the official portal or at an empanelled hospital's Ayushman Mitra desk, then obtain an Ayushman card.",
+    "application_url": "https://pmjay.gov.in",
+    "info_url": "https://pmjay.gov.in",
+    "data_source": "Official portal (pmjay.gov.in); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar or other identity proof", "description": "For identity verification", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "AB PM-JAY official portal", "url": "https://pmjay.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pmay-gramin",
+    "name": "Pradhan Mantri Awas Yojana - Gramin (PMAY-G)",
+    "short_description": "Financial assistance for eligible rural households to build a pucca house.",
+    "detailed_benefits": "Assistance for constructing a house with basic amenities, for eligible rural households without adequate housing.",
+    "category": "housing",
+    "department": "Ministry of Rural Development",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Beneficiaries are selected from official housing lists using prescribed criteria. Check the official guidelines.",
+    "application_procedure": "Beneficiaries are identified through official lists. Contact the Gram Panchayat or block office.",
+    "application_url": "https://pmayg.nic.in",
+    "info_url": "https://pmayg.nic.in",
+    "data_source": "Official portal (pmayg.nic.in); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [],
+    "sources": [
+      {"title": "PMAY-G official portal", "url": "https://pmayg.nic.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pm-mudra-yojana",
+    "name": "Pradhan Mantri MUDRA Yojana (PMMY)",
+    "short_description": "Collateral-free loans for small and micro non-farm businesses.",
+    "detailed_benefits": "Loans under the Shishu, Kishor and Tarun categories for small businesses, offered through banks, NBFCs and microfinance institutions.",
+    "category": "entrepreneurship",
+    "department": "Ministry of Finance",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "For small non-farm income-generating activities. Loan limits and categories change over time, so check the official site.",
+    "application_procedure": "Apply at a participating bank, NBFC or microfinance institution, or through the official portal.",
+    "application_url": "https://www.mudra.org.in",
+    "info_url": "https://www.mudra.org.in",
+    "data_source": "Official portal (mudra.org.in); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Identity and address proof", "description": "As required by the lending institution", "is_mandatory": true},
+
+=== scripts\seed_schemes.py ===
+"""Load scheme records from data/seed/schemes_*.json into the database.
+
+Safe to run repeatedly: records are matched by slug and updated in place.
+Run from the backend folder:  python -m scripts.seed_schemes
+"""
+import json
+from datetime import date
+from pathlib import Path
+
+from sqlalchemy import select
+
+from app.db.session import SessionLocal
+from app.models import EligibilityRule, Scheme, SchemeDocument, SchemeSource
+
+SEED_DIR = Path(__file__).resolve().parents[2] / "data" / "seed"
+
+
+def load_file(db, path: Path) -> tuple[int, int]:
+    # utf-8-sig tolerates the BOM that Windows PowerShell may add
+    records = json.loads(path.read_text(encoding="utf-8-sig"))
+    created = updated = 0
+
+    for rec in records:
+        rules = rec.pop("rules", [])
+        documents = rec.pop("documents", [])
+        sources = rec.pop("sources", [])
+        if rec.get("last_verified_date"):
+            rec["last_verified_date"] = date.fromisoformat(rec["last_verified_date"])
+
+        scheme = db.scalar(select(Scheme).where(Scheme.slug == rec["slug"]))
+        if scheme is None:
+            scheme = Scheme(**rec)
+            db.add(scheme)
+            created += 1
+        else:
+            for key, value in rec.items():
+                setattr(scheme, key, value)
+            # Delete the old child rows first and flush, so the new rows
+            # cannot clash with them (unique index on scheme_id + url).
+            scheme.rules.clear()
+            scheme.documents.clear()
+            scheme.sources.clear()
+            db.flush()
+            updated += 1
+
+        scheme.rules = [EligibilityRule(**r) for r in rules]
+        scheme.documents = [SchemeDocument(**d) for d in documents]
+        scheme.sources = [SchemeSource(**s) for s in sources]
+
+    return created, updated
+
+
+def main() -> None:
+    files = sorted(SEED_DIR.glob("schemes_*.json"))
+    if not files:
+        raise SystemExit(f"No seed files found in {SEED_DIR}")
+
+    with SessionLocal() as db:
+        total_created = total_updated = 0
+        for path in files:
+            created, updated = load_file(db, path)
+            total_created += created
+            total_updated += updated
+            print(f"{path.name}: {created} created, {updated} updated")
+        db.commit()
+        total = db.query(Scheme).count()
+    print(f"Done. Schemes in database: {total}")
+
+
+if __name__ == "__main__":
+    main()

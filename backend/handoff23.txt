@@ -1,0 +1,488 @@
+﻿===== file lists =====
+__pycache__
+profile.py
+scheme.py
+tracking.py
+user.py
+__init__.py
+__pycache__
+admin_stats.py
+application.py
+chat.py
+dashboard.py
+guide.py
+profile.py
+recommendation.py
+saved.py
+scheme.py
+scheme_admin.py
+search.py
+user.py
+__init__.py
+__pycache__
+admin_stats.py
+applications.py
+auth.py
+chat.py
+dashboard.py
+guide.py
+profile.py
+recommendations.py
+saved.py
+schemes.py
+search.py
+__init__.py
+__pycache__
+d157ffa85b64_initial_schema.py
+===== app\models\user.py =====
+from sqlalchemy import Boolean, CheckConstraint, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.db.base import Base, TimestampMixin
+
+
+class User(TimestampMixin, Base):
+    """Login account. Role is 'user' or 'admin' (checked on the backend)."""
+
+    __tablename__ = "users"
+    __table_args__ = (CheckConstraint("role IN ('user', 'admin')", name="ck_users_role"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
+    hashed_password: XXX
+    full_name: Mapped[str] = mapped_column(String(120))
+    role: Mapped[str] = mapped_column(String(20), default="user", server_default="user")
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
+
+    profile: Mapped["CitizenProfile | None"] = relationship(
+        back_populates="user", cascade="all, delete-orphan", uselist=False
+    )
+    saved_schemes: Mapped[list["SavedScheme"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    applications: Mapped[list["ApplicationTracking"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+===== app\api\v1\auth.py =====
+from fastapi import APIRouter, Depends, HTTPException, Response, status
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from app.api.deps import get_current_user
+from app.core.security import create_access_token, hash_password, verify_password
+from app.db.session import get_db
+from app.models import User
+from app.schemas.user import LoginRequest, Token, UserCreate, UserRead
+
+router = APIRouter(prefix="/auth", tags=["auth"])
+
+# Hash of a dummy password, so a login for an unknown email takes about as long
+# as one for a real email (prevents timing-based email discovery).
+_DUMMY_HASH = hash_password("dummy-password-for-timing")
+
+
+@router.post("/register", response_model=UserRead, status_code=status.HTTP_201_CREATED)
+def register(data: UserCreate, db: Session = Depends(get_db)) -> User:
+    if db.scalar(select(User).where(User.email == data.email)):
+        raise HTTPException(status.HTTP_409_CONFLICT, "An account with this email already exists")
+    user = User(
+        email=data.email,
+        hashed_password= XXX
+        full_name=data.full_name,
+        role="user",  # admins are never created through public registration
+    )
+    db.add(user)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status.HTTP_409_CONFLICT, "An account with this email already exists")
+    db.refresh(user)
+    return user
+
+
+@router.post("/login", response_model=Token)
+def login(data: LoginRequest, db: Session = Depends(get_db)) -> Token:
+    user = db.scalar(select(User).where(User.email == data.email))
+    if user is None:
+        verify_password(data.password, _DUMMY_HASH)
+        ok = False
+    else:
+        ok = verify_password(data.password, user.hashed_password) and user.is_active
+    if not ok:
+        raise HTTPException(
+            status.HTTP_401_UNAUTHORIZED,
+            "Incorrect email or password",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return Token(access_token=create_access_token(user.id))
+
+
+@router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
+def logout(_: User = Depends(get_current_user)) -> Response:
+    # Tokens are stateless; the frontend discards the token on logout.
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.get("/me", response_model=UserRead)
+def me(user: User = Depends(get_current_user)) -> User:
+    return user
+===== app\schemas\auth.py =====
+(missing)
+===== app\schemas\user.py =====
+from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+
+
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: XXX
+    full_name: str = Field(min_length=1, max_length=120)
+
+    @field_validator("email")
+    @classmethod
+    def lowercase_email(cls, v: str) -> str:
+        return v.lower()
+
+    @field_validator("full_name")
+    @classmethod
+    def strip_name(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("Name cannot be blank")
+        return v
+
+
+class LoginRequest(BaseModel):
+    email: EmailStr
+    password: XXX
+
+    @field_validator("email")
+    @classmethod
+    def lowercase_email(cls, v: str) -> str:
+        return v.lower()
+
+
+class UserRead(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    email: EmailStr
+    full_name: str
+    role: str
+    created_at: datetime
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+===== app\core\config.py =====
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# backend/app/core/config.py -> parents[3] is the repo root, where .env lives
+ROOT_DIR = Path(__file__).resolve().parents[3]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=ROOT_DIR / ".env", env_file_encoding="utf-8", extra="ignore"
+    )
+
+    database_url: str
+    app_env: str = "development"
+    cors_origins: str = "http://localhost:3000"
+
+    secret_key: XXX
+    access_token_expire_minutes: int = 60
+
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+
+    # Optional LLM. "none" = template answers only (free, no key needed).
+    llm_provider: str = "none"
+    llm_api_key: XXX
+    llm_model: str = "claude-haiku-5-5"
+    llm_timeout_seconds: int = 20
+
+    # Basic in-memory rate limits (requests per minute)
+    chat_rate_limit_per_minute: int = 10
+    search_rate_limit_per_minute: int = 30
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+
+settings = Settings()
+===== app\core\security.py =====
+from datetime import datetime, timedelta, timezone
+
+import jwt
+from pwdlib import PasswordHash
+
+from app.core.config import settings
+
+ALGORITHM = "HS256"
+_password_hash = XXX
+
+
+def hash_password(password: str) -> str:
+    return _password_hash.hash(password)
+
+
+def verify_password(password: str, hashed: str) -> bool:
+    return _password_hash.verify(password, hashed)
+
+
+def create_access_token(user_id: int) -> str:
+    expire = datetime.now(timezone.utc) + timedelta(minutes=settings.access_token_expire_minutes)
+    payload = {"sub": str(user_id), "exp": expire}
+    return jwt.encode(payload, settings.secret_key, algorithm=ALGORITHM)
+
+
+def decode_access_token(token: str) -> int | None:
+    """Return the user id, or None if the token is invalid or expired."""
+    try:
+        payload = jwt.decode(token, settings.secret_key, algorithms=[ALGORITHM])
+        return int(payload["sub"])
+    except (jwt.PyJWTError, KeyError, ValueError):
+        return None
+===== app\api\deps.py =====
+from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from sqlalchemy.orm import Session
+
+from app.core.security import decode_access_token
+from app.db.session import get_db
+from app.models import User
+
+bearer_scheme = HTTPBearer(auto_error=False)
+
+_credentials_error = HTTPException(
+    status_code=status.HTTP_401_UNAUTHORIZED,
+    detail="Not authenticated",
+    headers={"WWW-Authenticate": "Bearer"},
+)
+
+
+def get_current_user(
+    creds: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
+) -> User:
+    if creds is None:
+        raise _credentials_error
+    user_id = decode_access_token(creds.credentials)
+    if user_id is None:
+        raise _credentials_error
+    user = db.get(User, user_id)
+    if user is None or not user.is_active:
+        raise _credentials_error
+    return user
+
+
+def require_admin(user: User = Depends(get_current_user)) -> User:
+    """Role check happens on the backend, not just by hiding frontend buttons."""
+    if user.role != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin access required")
+    return user
+===== ..\frontend\src\app\login\page.tsx =====
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { type FormEvent, useState } from "react";
+import IllustrationMore from "@/components/IllustrationMore";
+import { api } from "@/lib/api";
+import { setToken } from "@/lib/auth";
+import type { TokenOut } from "@/lib/types";
+
+const inputClass =
+  "w-full rounded-lg border border-orange-200 bg-white px-3 py-2.5 text-gray-900 shadow-sm focus:border-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-200";
+
+export default function LoginPage() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    setError(null);
+    setBusy(true);
+    try {
+      const data = await api<TokenOut>("/auth/login", {
+        method: "POST",
+        body: { email, password },
+        auth: false,
+      });
+      setToken(data.access_token);
+      router.push("/dashboard");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Login failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-lg md:grid md:grid-cols-2">
+      <div className="hidden bg-gradient-to-br from-orange-100 to-amber-50 p-6 md:flex md:flex-col md:justify-center">
+        <IllustrationMore
+          name="welcome"
+          className="aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-md ring-4 ring-white"
+        />
+        <p className="mt-4 text-center font-serif text-lg text-orange-900">
+          Welcome back
+        </p>
+        <p className="text-center text-sm text-gray-600">
+          Pick up where you left off.
+        </p>
+      </div>
+
+      <div className="space-y-6 p-6 sm:p-8">
+        <div>
+          <h1 className="text-2xl font-bold">Log in</h1>
+          <p className="mt-1 text-sm text-gray-600">
+            Use the email and password you registered with.
+          </p>
+        </div>
+        <form onSubmit={onSubmit} className="space-y-4">
+          <div className="space-y-1">
+            <label htmlFor="email" className="text-sm font-medium">
+              Email
+            </label>
+            <input
+              id="email"
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="password" className="text-sm font-medium">
+              Password
+            </label>
+            <input
+              id="password"
+              type="password"
+              required
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+          {error && (
+            <p className="rounded-lg border border-red-300 bg-red-50 p-2 text-sm text-red-800">
+              {error}
+            </p>
+          )}
+          <button
+            type="submit"
+            disabled={busy}
+            className="w-full rounded-lg bg-orange-700 px-4 py-2.5 font-medium text-white shadow-sm transition hover:bg-orange-800 disabled:opacity-60"
+          >
+            {busy ? "Logging in..." : "Log in"}
+          </button>
+        </form>
+        <p className="text-sm text-gray-600">
+          New here?{" "}
+          <Link href="/register" className="font-medium text-orange-800 underline">
+            Create an account
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}
+===== ..\frontend\src\lib\api.ts =====
+import { clearToken, getToken } from "./auth";
+
+export const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8001/api/v1";
+
+export class ApiError extends Error {
+  status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+type Detail = { loc?: unknown[]; msg?: string };
+
+// FastAPI sends errors as {"detail": "text"} or {"detail": [{loc, msg}, ...]}.
+function messageFrom(body: unknown, fallback: string): string {
+  if (body && typeof body === "object" && "detail" in body) {
+    const detail = (body as { detail: unknown }).detail;
+    if (typeof detail === "string") return detail;
+    if (Array.isArray(detail)) {
+      return (detail as Detail[])
+        .map((item) => {
+          const field = Array.isArray(item.loc)
+            ? item.loc.filter((part) => part !== "body").join(".")
+            : "";
+          const text = item.msg ?? "Invalid input";
+          return field ? `${field}: ${text}` : text;
+        })
+        .join("; ");
+    }
+  }
+  return fallback;
+}
+
+type Options = {
+  method?: string;
+  body?: unknown;
+  auth?: boolean;
+};
+
+export async function api<T>(path: string, options: Options = {}): Promise<T> {
+  const { method = "GET", body, auth = true } = options;
+
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const token = getToken();
+  if (auth && token) headers["Authorization"] = `Bearer ${token}`;
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_URL}${path}`, {
+      method,
+      headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new ApiError(
+      0,
+      "Cannot reach the server. Is the backend running on port 8001?"
+    );
+  }
+
+  if (response.status === 204) return undefined as T;
+
+  let data: unknown = null;
+  try {
+    data = await response.json();
+  } catch {
+    data = null;
+  }
+
+  if (!response.ok) {
+    // Tokens last 60 minutes; an expired one is removed so the user logs in again.
+    if (response.status === 401 && auth) clearToken();
+    throw new ApiError(
+      response.status,
+      messageFrom(data, `Request failed (${response.status})`)
+    );
+  }
+  return data as T;
+}

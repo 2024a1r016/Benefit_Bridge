@@ -1,0 +1,252 @@
+﻿[
+  {
+    "slug": "pm-kisan",
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "short_description": "Income support for eligible farmer families, paid in instalments directly to bank accounts.",
+    "detailed_benefits": "Direct financial assistance of Rs 6,000 per year to eligible farmer families, transferred in three instalments.",
+    "category": "agriculture",
+    "department": "Ministry of Agriculture and Farmers Welfare",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Intended for farmer families holding cultivable land. Some categories are excluded. Check the official guidelines.",
+    "application_procedure": "Register through the PM-KISAN portal or a Common Service Centre, then complete eKYC.",
+    "application_url": "https://pmkisan.gov.in",
+    "info_url": "https://pmkisan.gov.in",
+    "data_source": "Official portal (pmkisan.gov.in); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [
+      {"field": "occupation_status", "operator": "in", "value": ["farmer"], "description": "Applicant belongs to a farmer family with cultivable land (land ownership must be confirmed)", "is_mandatory": true}
+    ],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity and eKYC", "is_mandatory": true},
+      {"name": "Bank account details", "description": "Account where benefits are transferred", "is_mandatory": true},
+      {"name": "Land records", "description": "Proof of cultivable land holding", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "PM-KISAN official portal", "url": "https://pmkisan.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "ab-pmjay",
+    "name": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)",
+    "short_description": "Cashless hospital cover for eligible families at empanelled hospitals.",
+    "detailed_benefits": "Health cover of up to Rs 5 lakh per family per year for hospitalisation at empanelled public and private hospitals.",
+    "category": "healthcare",
+    "department": "National Health Authority",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Eligibility is based on deprivation and occupational criteria and on state-specific lists. Senior citizens aged 70 and above may also qualify under a separate extension. Check the official site.",
+    "application_procedure": "Check eligibility on the official portal or at an empanelled hospital's Ayushman Mitra desk, then obtain an Ayushman card.",
+    "application_url": "https://pmjay.gov.in",
+    "info_url": "https://pmjay.gov.in",
+    "data_source": "Official portal (pmjay.gov.in); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar or other identity proof", "description": "For identity verification", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "AB PM-JAY official portal", "url": "https://pmjay.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pmay-gramin",
+    "name": "Pradhan Mantri Awas Yojana - Gramin (PMAY-G)",
+    "short_description": "Financial assistance for eligible rural households to build a pucca house.",
+    "detailed_benefits": "Assistance for constructing a house with basic amenities, for eligible rural households without adequate housing.",
+    "category": "housing",
+    "department": "Ministry of Rural Development",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Beneficiaries are selected from official housing lists using prescribed criteria. Check the official guidelines.",
+    "application_procedure": "Beneficiaries are identified through official lists. Contact the Gram Panchayat or block office.",
+    "application_url": "https://pmayg.nic.in",
+    "info_url": "https://pmayg.nic.in",
+    "data_source": "Official portal (pmayg.nic.in); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [],
+    "sources": [
+      {"title": "PMAY-G official portal", "url": "https://pmayg.nic.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pm-mudra-yojana",
+    "name": "Pradhan Mantri MUDRA Yojana (PMMY)",
+    "short_description": "Collateral-free loans for small and micro non-farm businesses.",
+    "detailed_benefits": "Loans under the Shishu, Kishor and Tarun categories for small businesses, offered through banks, NBFCs and microfinance institutions.",
+    "category": "entrepreneurship",
+    "department": "Ministry of Finance",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "For small non-farm income-generating activities. Loan limits and categories change over time, so check the official site.",
+    "application_procedure": "Apply at a participating bank, NBFC or microfinance institution, or through the official portal.",
+    "application_url": "https://www.mudra.org.in",
+    "info_url": "https://www.mudra.org.in",
+    "data_source": "Official portal (mudra.org.in); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Identity and address proof", "description": "As required by the lending institution", "is_mandatory": true},
+      {"name": "Business plan or proof of business activity", "description": "As required by the lending institution", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "MUDRA official website", "url": "https://www.mudra.org.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "nsap-ignoaps",
+    "name": "Indira Gandhi National Old Age Pension Scheme (NSAP)",
+    "short_description": "Central pension support for elderly people from below-poverty-line households.",
+    "detailed_benefits": "Monthly pension for eligible elderly citizens under the National Social Assistance Programme. States may add to the central amount.",
+    "category": "senior_citizens",
+    "department": "Ministry of Rural Development",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "For elderly persons aged 60 and above from below-poverty-line households. Confirm BPL status and state rules.",
+    "application_procedure": "Apply through the local Panchayat, municipal office or state social welfare department.",
+    "application_url": "https://nsap.nic.in",
+    "info_url": "https://nsap.nic.in",
+    "data_source": "Official portal (nsap.nic.in); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [
+      {"field": "age", "operator": "gte", "value": 60, "description": "Age 60 years or above", "is_mandatory": true}
+    ],
+    "documents": [
+      {"name": "Age proof", "description": "Document showing date of birth", "is_mandatory": true},
+      {"name": "BPL proof", "description": "Proof of below-poverty-line status", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "NSAP official portal", "url": "https://nsap.nic.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "atal-pension-yojana",
+    "name": "Atal Pension Yojana (APY)",
+    "short_description": "Contributory pension scheme for workers, with a guaranteed pension from age 60.",
+    "detailed_benefits": "Fixed monthly pension after age 60, between Rs 1,000 and Rs 5,000, depending on the contribution chosen and the joining age.",
+    "category": "senior_citizens",
+    "department": "Pension Fund Regulatory and Development Authority (PFRDA)",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Open to Indian citizens aged 18 to 40 with a savings bank account. Check the official rules for any exclusions.",
+    "application_procedure": "Enrol through your bank branch or net banking.",
+    "application_url": "https://www.jansuraksha.gov.in",
+    "info_url": "https://www.jansuraksha.gov.in",
+    "data_source": "Official portal (jansuraksha.gov.in); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [
+      {"field": "age", "operator": "gte", "value": 18, "description": "Minimum joining age 18", "is_mandatory": true},
+      {"field": "age", "operator": "lte", "value": 40, "description": "Maximum joining age 40", "is_mandatory": true}
+    ],
+    "documents": [
+      {"name": "Savings bank account", "description": "Account used for contributions", "is_mandatory": true},
+      {"name": "Mobile number", "description": "Linked to the account", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "Jan Suraksha portal", "url": "https://www.jansuraksha.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pmkvy",
+    "name": "Pradhan Mantri Kaushal Vikas Yojana (PMKVY)",
+    "short_description": "Short-term skill training with certification for young people.",
+    "detailed_benefits": "Industry-relevant skill training and certification through approved training centres, helping unemployed youth and young jobseekers get employment-ready skills.",
+    "category": "employment",
+    "department": "Ministry of Skill Development and Entrepreneurship",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Aimed at school or college dropouts and unemployed youth. Course-specific criteria apply. Check the official portal.",
+    "application_procedure": "Find an approved training centre and enrol through the official skill portal.",
+    "application_url": "https://www.pmkvyofficial.org",
+    "info_url": "https://www.pmkvyofficial.org",
+    "data_source": "Official portal (pmkvyofficial.org); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Aadhaar", "description": "For identity", "is_mandatory": true},
+      {"name": "Bank account details", "description": "As required by the training programme", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "PMKVY official website", "url": "https://www.pmkvyofficial.org", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "sukanya-samriddhi-yojana",
+    "name": "Sukanya Samriddhi Yojana (SSY)",
+    "short_description": "Small savings scheme for the future education and marriage expenses of a girl child.",
+    "detailed_benefits": "A savings account for a girl child with a government-notified interest rate, opened by a parent or legal guardian.",
+    "category": "women_child",
+    "department": "Ministry of Finance (Department of Posts and authorised banks)",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Account can be opened for a girl child below a prescribed age limit by her parent or legal guardian. Check current rules.",
+    "application_procedure": "Open the account at a post office or an authorised bank.",
+    "application_url": "https://www.indiapost.gov.in",
+    "info_url": "https://www.indiapost.gov.in",
+    "data_source": "Official portal (indiapost.gov.in); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [],
+    "documents": [
+      {"name": "Birth certificate of the girl child", "description": "Proof of age", "is_mandatory": true},
+      {"name": "Identity and address proof of parent or guardian", "description": "KYC for the account holder", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "India Post", "url": "https://www.indiapost.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "national-scholarship-portal",
+    "name": "National Scholarship Portal (NSP)",
+    "short_description": "One portal for many central and state scholarships for school and college students.",
+    "detailed_benefits": "Hosts applications for multiple scholarship schemes. Benefits and criteria vary by individual scholarship.",
+    "category": "education",
+    "department": "Ministry of Electronics and Information Technology (portal); scholarships run by various ministries",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Each scholarship on the portal has its own criteria (course level, income, category and so on). Check the scheme-specific guidelines on the portal.",
+    "application_procedure": "Register on the portal, choose a scholarship, fill the application and upload documents.",
+    "application_url": "https://scholarships.gov.in",
+    "info_url": "https://scholarships.gov.in",
+    "data_source": "Official portal (scholarships.gov.in); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [
+      {"field": "is_student", "operator": "eq", "value": true, "description": "Applicant is a student", "is_mandatory": true}
+    ],
+    "documents": [
+      {"name": "Aadhaar", "description": "Identity", "is_mandatory": true},
+      {"name": "Bank account details", "description": "For scholarship transfer", "is_mandatory": true},
+      {"name": "Marksheet of last qualifying exam", "description": "As required by the scholarship", "is_mandatory": false}
+    ],
+    "sources": [
+      {"title": "National Scholarship Portal", "url": "https://scholarships.gov.in", "source_type": "portal"}
+    ]
+  },
+  {
+    "slug": "pm-suraksha-bima-yojana",
+    "name": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+    "short_description": "Low-cost accident insurance cover for bank account holders.",
+    "detailed_benefits": "Accidental death and disability cover (up to Rs 2 lakh) for a small annual premium, auto-debited from the bank account.",
+    "category": "financial",
+    "department": "Ministry of Finance",
+    "level": "central",
+    "applicable_states": [],
+    "eligibility_text": "Open to bank account holders aged 18 to 70 who give auto-debit consent. Check current terms.",
+    "application_procedure": "Enrol through your bank branch or net banking.",
+    "application_url": "https://www.jansuraksha.gov.in",
+    "info_url": "https://www.jansuraksha.gov.in",
+    "data_source": "Official portal (jansuraksha.gov.in); not yet re-verified in this project",
+    "verification_status": "unverified",
+    "rules": [
+      {"field": "age", "operator": "gte", "value": 18, "description": "Minimum age 18", "is_mandatory": true},
+      {"field": "age", "operator": "lte", "value": 70, "description": "Maximum age 70", "is_mandatory": true}
+    ],
+    "documents": [
+      {"name": "Savings bank account", "description": "Account for premium auto-debit", "is_mandatory": true}
+    ],
+    "sources": [
+      {"title": "Jan Suraksha portal", "url": "https://www.jansuraksha.gov.in", "source_type": "portal"}
+    ]
+  }
+]
+
